@@ -62,3 +62,7 @@ Download these, then double-click them. GitHub shows only their code.
 ## Safety
 
 The sizes, strength and driving results come from a computer model, not from a built rover. The programs for the ESP32 and Raspberry Pi are not written yet. Have someone qualified check the design, the wiring and the finished rover before it is used.
+
+## Contact
+
+Aima Shaikh, sheikhhaimaa@gmail.com
