@@ -1,0 +1,30 @@
+TerraGnome_offline.html: how it differs from the 3D Builds design
+
+It opens in any modern browser by double-clicking it. It needs no internet.
+
+The same as the original
+- All 526 parts, in the same shapes, sizes, colours and places (curves are drawn as small flats, within about 0.1 mm).
+- Open it up: the same opening motion, wire groups and notes.
+- Build steps: the same 49 assembly steps and wording.
+- Mud: the same formulas, starting values and motor figures as Compare torque.
+
+Different
+- Drive is a simple picture, not physics. The rover follows the ground's height. It has no weight, grip, slip, sinking or real springs.
+- The tracks and the spring arms do not move. Only the wheels and sprockets turn.
+- The wheat, soil lumps, ridge and post are simpler, and the wheat cannot be touched.
+- The bumper stops the rover within a set distance of the post. In the original, the bumper is really pushed.
+- The self-steering, the raising of the camera by itself and the clods are left out. You steer it yourself.
+- You can type no new sizes, and you cannot edit or export parts from it. Use the STEP files.
+- Making the parts (cutting, drilling, tapping) is only in BUILD_GUIDE.pdf.
+- Stress tests and Compare smoothness are only in STRESS_TESTS.pdf.
+- No sounds, hands, tools, comments or saved views.
+- Labels on parts in Open it up are left out. The notes name them.
+
+TRY_IT.mp4
+- Made from the original simulation's own results, as plain frames: no soil textures, 3 to 8 pictures a second.
+- The ridge is at its starting height, 40 mm. Still parts at the end of scenes are cut.
+
+Electrical_bench_offline.html
+- A copy of the separate electrical bench page. It shows how batteries, motors and drivers should behave.
+
+None of these prove that a real rover is safe or strong enough. Have someone qualified check it before use.
