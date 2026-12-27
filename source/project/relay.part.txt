@@ -1,0 +1,15 @@
+partdown 3
+part "Main relay" {
+  material "ABS"
+  mass 45 g
+  color "#1d1f22"
+  bought
+  designation "12 V 40 A car relay, 28 x 28 x 25 mm, with a wired socket, opened by the emergency stop"
+  // rough: a common car relay, stuck down by its flat top, with its wired socket pointing up. 28 x 28 x 45 mm in all
+  sketch case_plan on xy { outline = rect(28 mm, 28 mm, corner: 2 mm) }
+  case = extrude(case_plan, 25 mm)
+  sketch socket_plan on case.end { outline = rect(26 mm, 26 mm, corner: 2 mm) }
+  socket = extrude(socket_plan, 20 mm)
+  color case "#4a4e53"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

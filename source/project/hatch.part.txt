@@ -1,0 +1,19 @@
+partdown 3
+part "Hatch" {
+  material "6061-T6"
+  color "#ece9df"
+  made by cnc_router then coat
+  or made by laser then coat
+  param thick: length = 3 mm in 2..4 mm "Plate thickness"
+  sketch plan on xy { outline = rect(136 mm, 164 mm, corner: 10 mm) }
+  plate = extrude(plan, thick)
+  holes = hole(plate.top, at: [[-63 mm, -72 mm], [-63 mm, 0], [-63 mm, 72 mm], [63 mm, -72 mm], [63 mm, 0], [63 mm, 72 mm]], d: 4.3 mm)
+  // Hold the power bank's box from below
+  box_holes = hole(plate.top, at: [[-44.5 mm, -50 mm], [44.5 mm, -50 mm], [-44.5 mm, 50 mm], [44.5 mm, 50 mm]], d: 4.3 mm)
+  // The bank's lead comes down here, inside the sealed box
+  lead_hole = hole(plate.top, at: [30 mm, 58 mm], d: 8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame heads = axis(holes, at: plate.top)
+  frame box_seat = place(origin: [0, -16.5 mm, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame box_heads = axis(box_holes, at: plate.bottom)
+}

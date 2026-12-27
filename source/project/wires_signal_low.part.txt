@@ -1,0 +1,11 @@
+partdown 3
+part "Signal wires, in the box" {
+  material "Silicone wire" (density: 0.0032 g/mm3)
+  color "#35c46a"
+  bought
+  designation ""
+  encoder_l_run = tube(along: spline([[-1.80 mm, -104.10 mm, 139.15 mm], [-1.78 mm, -104.11 mm, 140.35 mm], [-1.80 mm, -104.10 mm, 140.75 mm], [-3.03 mm, -103.68 mm, 144.77 mm], [-6.73 mm, -102.56 mm, 149.10 mm], [-11.88 mm, -101.35 mm, 151.47 mm], [-16.19 mm, -100.59 mm, 151.73 mm], [-17.39 mm, -100.45 mm, 151.66 mm]]), d: 3.5 mm)
+  sense_run = tube(along: spline([[12.00 mm, -94.50 mm, 148.10 mm], [12.02 mm, -94.49 mm, 149.30 mm], [12.00 mm, -94.50 mm, 149.70 mm], [11.08 mm, -94.79 mm, 152.54 mm], [7.91 mm, -96.27 mm, 155.81 mm], [3.98 mm, -98.40 mm, 157.10 mm], [0.12 mm, -100.58 mm, 156.42 mm], [-3.50 mm, -102.62 mm, 154.50 mm], [-7.02 mm, -104.51 mm, 152.12 mm], [-9.46 mm, -105.61 mm, 150.69 mm], [-10.47 mm, -106.00 mm, 150.17 mm]]), d: 1.6 mm)
+  encoder_r_run = tube(along: spline([[9.50 mm, 104.10 mm, 139.15 mm], [9.49 mm, 104.11 mm, 140.35 mm], [9.50 mm, 104.10 mm, 140.75 mm], [10.57 mm, 102.96 mm, 144.91 mm], [14.18 mm, 99.44 mm, 148.08 mm], [18.92 mm, 95.69 mm, 147.74 mm], [24.12 mm, 92.91 mm, 146.18 mm], [29.78 mm, 91.19 mm, 144.73 mm], [35.78 mm, 90.37 mm, 143.98 mm], [41.86 mm, 89.88 mm, 143.67 mm], [47.88 mm, 88.94 mm, 143.52 mm], [53.56 mm, 86.80 mm, 143.00 mm], [58.34 mm, 83.21 mm, 141.94 mm], [61.73 mm, 78.44 mm, 140.25 mm], [63.73 mm, 73.02 mm, 138.32 mm], [64.66 mm, 67.25 mm, 136.59 mm], [65.02 mm, 62.70 mm, 135.65 mm], [65.10 mm, 61.52 mm, 135.47 mm]]), d: 3.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Emergency stop" {
+  material "ABS"
+  mass 90 g
+  color "#c8261d"
+  bought
+  designation "22 mm latching emergency stop, 1 NC contact block rated for the motor relay, IP65, at most 55 mm deep"
+  sketch profile on xz { half = polygon([[0, -14 mm], [11 mm, -14 mm], [11 mm, 1 mm], [14.5 mm, 1 mm], [14.5 mm, 11 mm], [20 mm, 14 mm], [20 mm, 21 mm], [17 mm, 25 mm], [0, 26 mm]]) }
+  mushroom = revolve(profile, axis: y)
+  // rough: the size of a common 22 mm button, 55 mm deep in all from the top of the deck
+  sketch collar_plan on xy(-13 mm) { outline = rect(29.6 mm, 29.6 mm, corner: 2 mm) }
+  collar = extrude(collar_plan, 7 mm, down: true)
+  sketch contact_plan on xy(-20 mm) { outline = rect(30 mm, 45 mm, corner: 2 mm) }
+  contact = extrude(contact_plan, 35 mm, down: true)
+  color contact "#33363a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

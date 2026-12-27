@@ -1,0 +1,16 @@
+partdown 3
+part "Battery heat switch" {
+  material "PA66"
+  mass 4 g
+  color "#e8e4d8"
+  bought
+  designation "KSD9700 thermal switch, normally closed, opens at 60 °C, 5 A, 20 x 8 x 4 mm"
+  // The soft 2 mm heat pad fills the gap down to the batteries
+  // Meant to open the main relay if either battery gets hot. It lies across the gap between them and touches both
+  sketch pad_plan on xy { pad = rect(20 mm, 8 mm) }
+  pad = extrude(pad_plan, 2 mm)
+  sketch case_plan on pad.end { case = rect(20 mm, 8 mm, corner: 1 mm) }
+  case = extrude(case_plan, 4 mm)
+  color pad "#4a4f52"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

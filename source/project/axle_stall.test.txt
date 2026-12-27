@@ -1,0 +1,39 @@
+{
+ "title": "Axle at motor stall",
+ "format": "4.156",
+ "target": 2,
+ "body": "right_pod.axle",
+ "inputs": [],
+ "partMaterial": "304 stainless",
+ "madeFor": {
+  "loads": "source=d1tkolrd2166136261;axis=z;parts=01ouv,1,0 096r8,1,0 0et0z,1,0 0hwq8,2,0 0jvdu,1,0 0rgp6,1,0 0s50c,1,0 1azv9,1,0 1h01t,1,0 1kxfq,1,0 1q165,1,0 22m6a,4,0 2exv5,2,1 2qf2c,2,0 30fb6,2,0 3q58k,4,0 3ym77,20,0 437zb,16,0 45a0b,1,0 48hpm,10,0 4h85k,1,0 4s46a,2,0 4wvfk,4,0 55nb1,1,0 56l8h,1,0 5frr3,1,0 5mmoe,2,0 6q8um,1,0 93ckt,1,0 9gkx1,1,0 9iam7,1,0 a6ugc,1,0 aczpt,2,0 an870,1,0 bpygn,1,0 c14tq,1,0 c8zh9,1,0 ccvjq,2,0 ceg0r,1,0 cjm1i,2,0 cxcku,1,0 cztr0,1,0 d1cb9,2,1 d1zm9,131,1 d9lof,1,0 dfjue,1,0 dm4tu,1,0 drnb2,1,0 ej1af,1,0 ew7kc,1,0 f13y8,2,0 f2nzu,1,0 f5ha5,1,0 f6bux,2,1 feflm,1,0 fefs7,2,0 gxg7b,1,0 gy33p,1,0 gzcab,13,0 h5tq7,1,0 i5k1j,1,0 i9oqs,4,0 iv1eb,1,0 ixaas,1,0 j0lou,2,0 je9e2,1,0 jfryp,4,0 jlyo7,20,0 kd014,1,0 kfste,2,0 khv7j,1,0 kj6zj,1,0 l89qs,1,0 lz916,1,0 mc2u2,2,0 modrc,48,0 ndnri,1,0 o7bh8,1,0 ofjm7,2,1 ou5ma,1,0 p46d9,1,0 p6tln,24,0 pajb7,1,0 ppkmc,2,0 pqqrd,1,0 pxl7s,1,0 q76k2,10,0 q9k7m,2,0 qcbbe,10,0 qp1l8,2,0 qzcps,1,0 r7baz,1,0 reb6f,1,0 rflph,1,0 rfz6d,1,0 rm3re,2,0 rqdgg,1,0 rvaqr,4,2 rvfg0,1,0 s9lyz,6,0 stak5,2,0 t0s33,2,0 t26k1,1,0 t56ub,6,0 t8zu4,10,0 tgruq,1,0 tp2r7,1,0 u1jgd,2,0 u85rr,1,0 uojy0,42,0 v1vki,8,0 vkbot,2,0 vwmwf,1,0 w1wcs,2,0 w3ryk,1,0 wrkrs,1,0 xwd51,1,0 yg1iw,1,0 z0wng,1,0 zmzwp,2,1 zxduk,1,0;2exv5:contact=-10,10,-10,10 -10,10,-10,10 0,53,0,12.5;d1cb9:contact=-10,10,-10,10 -10,10,-10,10 0,53,0,45;d1zm9:contact=-10,10,-10,10 -10,10,-3.8,3.8 0,53,18.2,25.8;f6bux:contact=-10,10,-10,10 -10,10,-10,10 0,53,50,53;ofjm7:contact=-10,10,-10,10 -10,10,-10,10 0,53,0,47;rvaqr:contact=-10,10,-2,3,2,9 -10,10,-2,3,2,9 0,53,3.5,3.5,7.5,7.5;zmzwp:contact=-10,10,-10,10 -10,10,-10,10 0,53,48.9,53;ofjm7:material=Natural rubber;d1cb9:material=Acetal;d1zm9:material=304 stainless;ofjm7:layout=102000,99,-111.6,26.7,-77,20,20,53;d1cb9:layout=7200,147.3,-92.7,57.4,-77,20,20,53;rvaqr:layout=96,137.5,-90.5,60.9,-77,20,20,53;2exv5:layout=6770,112.9,-90.1,61.6,-77,20,20,53;#=1ogp3ph",
+  "touches": "0=1;0:ofjm7=1;0:d1cb9=1;0:d1zm9=1;1=1;1:ofjm7=1;1:d1cb9=1;1:rvaqr=1;1:2exv5=1",
+  "strength": "formed=;settings=1o5yncp;layers=",
+  "answer": "source=d1tkolrd2166136261;axis=z;solid=662940470;strength=1829218969;up=[0.526,0.85,0];asked=2512043879;seconds=3"
+ },
+ "partBox": [
+  [-10,-10,0],
+  [10,10,53]
+ ],
+ "partUp": [0.526,0.85,0],
+ "down": [0,0,0],
+ "clamps": [
+  {
+   "name": "Cross-bolt",
+   "faces": [
+    "cross_hole hole [-1,0,0] from [-6,-2.1,19.9] to [6,2.1,24.1] 0t7z-lpm3-305-@0osi"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Motor stall",
+   "faces": [
+    "set_screw_a hole [-1,0,0] from [2.51,-1.65,3.85] to [10,1.65,7.15] 0t7z-lpm3-301-@e2r0",
+    "set_screw_b hole [0,-1,0] from [-1.65,2.51,3.85] to [1.65,10,7.15] 0t7z-lpm3-301-@fdb9"
+   ],
+   "torque": [0,0,"3730 N·mm"],
+   "supports": false
+  }
+ ]
+}

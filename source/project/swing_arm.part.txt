@@ -1,0 +1,28 @@
+partdown 3
+part "Swing arm" {
+  material "6061-T6"
+  color "#c9ced3"
+  made by cnc_router then drill
+  or made by laser then drill
+  or made by waterjet then drill
+  param reach: length = 69.726 mm in 50..90 mm "Pivot to wheel"
+  param thick: length = 4 mm in 3..6 mm "Plate thickness"
+  param gap: length = 46 mm in 34..48 mm "Between a pair of arms"
+
+  // Two of these hold each road wheel, one on each side, so it can rise and fall with the ground
+  sketch outline_plan on xy { outline = circle(d: 22 mm) + polygon([[0, -11 mm], [19 mm, -11 mm], [35 mm, -7 mm], [reach, -7 mm], [reach, 7 mm], [35 mm, 7 mm], [19 mm, 11 mm], [0, 11 mm]]) + circle(d: 16 mm, center: [reach, 0]) }
+  plate = extrude(outline_plan, thick)
+  // A plain bearing sits here, on the pivot tube
+  bush_hole = hole(plate.top, at: [0, 0], d: 14 mm)
+  // The wheel's axle is screwed on flush, so nothing sticks out towards the side plates
+  axle_hole = hole(plate.top, at: [reach, 0], d: 5.3 mm, countersink_d: 10.4 mm)
+  // The bent end of the spring hooks in here
+  spring_holes = hole(plate.top, at: [[15.5 mm, -3 mm], [15.5 mm, 3 mm]], d: 3.8 mm)
+
+  // The middle of the wheel, for the arm on each side of it
+  frame middle = place(origin: [0, 0, -gap / 2], z: [0, 0, 1], x: [1, 0, 0])
+  frame middle_under = place(origin: [0, 0, -gap / 2], z: [0, 0, -1], x: [1, 0, 0])
+  frame wheel_middle = place(origin: [reach, 0, -gap / 2], z: [0, 0, 1], x: [1, 0, 0])
+  frame bush_seat = place(origin: [0, 0, thick], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_seat = place(origin: [reach, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+}

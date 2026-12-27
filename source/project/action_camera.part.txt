@@ -1,0 +1,29 @@
+partdown 3
+part "Side camera" {
+  material "ABS"
+  mass 158 g
+  color "#3b3e42"
+  bought
+  designation "GoPro Hero 9 Black, 71 x 55 x 34 mm"
+  // Drawn round its folding fingers, with the lens looking toward -X
+  sketch body_plan on xz(-35.5 mm) { outline = rect(33.6 mm, 55 mm, center: [0, 35.5 mm]) }
+  body = extrude(body_plan, 71 mm)
+  corners = fillet(edges(body, straight) , 4 mm)
+  sketch finger_plan on xz {
+    round_end = circle(d: 14 mm)
+    post = rect(14 mm, 10 mm, center: [0, 5 mm])
+    outline = round_end + post - circle(d: 5.2 mm)
+  }
+  finger_a = extrude(finger_plan, 3 mm, from: 1.7 mm)
+  finger_b = extrude(finger_plan, 3 mm, from: -4.7 mm)
+  sketch lens_plan on yz(-16 mm) { outline = rect(26 mm, 26 mm, center: [-19 mm, 46 mm], corner: 5 mm) }
+  lens_ring = extrude(lens_plan, 5 mm, down: true)
+  sketch glass_plan on yz(-20.5 mm) { outline = circle(d: 18 mm, center: [-19 mm, 46 mm]) }
+  glass = cut(glass_plan, depth: 0.5 mm, both: true)
+  sketch screen_plan on yz(-16.6 mm) { outline = rect(28 mm, 22 mm, center: [17 mm, 42 mm], corner: 2 mm) }
+  front_screen = extrude(screen_plan, 0.6 mm, down: true)
+  color lens_ring "#1f2123"
+  color glass.floor "#35506b"
+  color front_screen "#1b2430"
+  frame pivot = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

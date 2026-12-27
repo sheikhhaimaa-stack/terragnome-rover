@@ -1,0 +1,12 @@
+partdown 3
+part "Idler slide plate" {
+  material "304 stainless"
+  color "#9aa0a6"
+  made by cnc_router then thread
+  or made by machine
+  // Covers the slot from inside the box, over its gasket, and takes the idler's bolt
+  sketch plan on xy { outline = rect(32 mm, 30 mm, center: [4 mm, 0], corner: 4 mm) }
+  plate = extrude(plan, 5 mm, down: true)
+  thread_hole = hole(plate.top, at: [0, 0], thread: "M8")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

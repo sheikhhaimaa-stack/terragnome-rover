@@ -1,0 +1,11 @@
+partdown 3
+part "Brass insert" {
+  material "Brass"
+  color "#c9a24a"
+  bought
+  designation "M4 heat-set brass insert, 8 mm long, 5.6 to 6 mm across"
+  sketch plan on xy { outline = circle(d: 5.6 mm) }
+  body = extrude(plan, 8 mm, down: true)
+  bore = hole(body.top, at: [[0, 0]], thread: "M4")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

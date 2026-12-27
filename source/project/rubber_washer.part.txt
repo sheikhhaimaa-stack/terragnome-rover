@@ -1,0 +1,10 @@
+partdown 3
+part "Rubber washer" {
+  material "EPDM rubber" (density: 0.00115 g/mm3)
+  color "#3a3c3e"
+  made by cut
+  param length: length = 1.5 mm "Length"
+  sketch plan on xy { outline = circle(d: 8 mm) - circle(d: 3.2 mm) }
+  body = extrude(plan, length)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

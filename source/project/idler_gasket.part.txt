@@ -1,0 +1,10 @@
+partdown 3
+part "Idler slot gasket" {
+  material "EPDM rubber" (density: 0.00115 g/mm3)
+  color "#3a3c3e"
+  made by cut
+  // Keeps water and mud out of the box where the idler's bolt slides
+  sketch plan on xy { outline = rect(32 mm, 30 mm, center: [4 mm, 0], corner: 4 mm) - circle(d: 8.4 mm) }
+  sheet = extrude(plan, 1.5 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

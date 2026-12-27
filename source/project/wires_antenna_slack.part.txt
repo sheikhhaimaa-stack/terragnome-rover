@@ -1,0 +1,9 @@
+partdown 3
+part "Antenna wires, spare length" {
+  material "Silicone wire" (density: 0.0032 g/mm3)
+  color "#7b8088"
+  bought
+  designation ""
+  antenna_run = tube(along: spline([[35.65 mm, 81.71 mm, 173.53 mm], [36.07 mm, 80.59 mm, 173.67 mm], [36.49 mm, 77.68 mm, 173.81 mm], [35.43 mm, 73.46 mm, 173.39 mm], [32.64 mm, 70.30 mm, 172.23 mm], [28.87 mm, 68.64 mm, 170.66 mm], [24.80 mm, 68.05 mm, 169.05 mm], [20.60 mm, 67.99 mm, 167.65 mm], [16.31 mm, 68.17 mm, 166.61 mm], [11.96 mm, 68.80 mm, 166.20 mm], [7.77 mm, 70.10 mm, 166.64 mm], [4.18 mm, 72.20 mm, 168.09 mm], [1.90 mm, 75.03 mm, 170.53 mm], [1.49 mm, 78.17 mm, 173.55 mm], [2.99 mm, 81.03 mm, 176.52 mm], [6.03 mm, 83.18 mm, 178.87 mm], [9.90 mm, 84.56 mm, 180.45 mm], [14.17 mm, 85.32 mm, 181.32 mm], [18.57 mm, 85.61 mm, 181.65 mm], [22.99 mm, 85.48 mm, 181.54 mm], [27.35 mm, 84.87 mm, 181.12 mm], [31.56 mm, 83.70 mm, 180.49 mm], [34.28 mm, 82.58 mm, 180.00 mm], [35.33 mm, 82.05 mm, 179.79 mm]]), d: 1.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

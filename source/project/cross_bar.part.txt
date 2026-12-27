@@ -1,0 +1,13 @@
+partdown 3
+part "Cross bar" {
+  material "6061-T6"
+  color "#c9ced3"
+  made by saw then drill then thread
+  param length: length = 136 mm "Length"
+  sketch plan on yz(-length / 2) { outline = rect(10 mm, 10 mm) }
+  bar = extrude(plan, length)
+  end_tap_right = hole(bar.right, at: [0, 0], thread: "M4", depth: 14 mm)
+  end_tap_left = hole(bar.left, at: [0, 0], thread: "M4", depth: 14 mm)
+  face_taps = hole(bar.top, at: [[-48 mm, 0], [0, 0], [48 mm, 0]], thread: "M4")
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

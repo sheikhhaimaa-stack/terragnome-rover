@@ -1,0 +1,13 @@
+partdown 3
+part "Fender flap" {
+  material "EPDM rubber" (density: 0.00115 g/mm3)
+  color "#26282a"
+  bought
+  or made by cut
+  designation "Rubber angle strip 20 x 25 x 3 mm, 52 mm long"
+  // Closes the gap between the deck and the track where a finger could follow the track in. Soft rubber is meant to face the track, but a finger can still be drawn in, so keep hands away.
+  sketch side_plan on yz(-26 mm) { outline = rect(20 mm, 3 mm, center: [-10 mm, -1.5 mm]) + rect(3 mm, 25 mm, center: [-1.5 mm, -12.5 mm]) }
+  body = extrude(side_plan, 52 mm)
+  holes = hole(body.top, at: [[-14 mm, -11 mm], [14 mm, -11 mm]], d: 4.3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

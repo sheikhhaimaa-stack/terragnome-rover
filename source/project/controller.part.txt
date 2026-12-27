@@ -1,0 +1,20 @@
+partdown 3
+part "Motor controller" {
+  material "ABS"
+  mass 10 g
+  color "#33363a"
+  bought
+  designation "ESP32-WROOM-32U development board, the type with an antenna socket"
+  // why: the metal box blocks a printed antenna, so this type's cable goes to the antenna on the deck
+  sketch board_plan on xy(3 mm) { outline = rect(54 mm, 28 mm, corner: 2 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch foot_plan on xy { feet = repeat(circle(d: 5 mm), at: grid(center: [0, 0], count: [2, 2], step: [46 mm, 21 mm])) }
+  feet = extrude(foot_plan, 4 mm)
+  sketch can_plan on xy(4 mm) { can = rect(18 mm, 18 mm, center: [14 mm, 0]) }
+  can = extrude(can_plan, 4 mm)
+  sketch usb_plan on xy(4 mm) { usb = rect(6 mm, 8 mm, center: [-24 mm, 0]) }
+  usb = extrude(usb_plan, 3.2 mm)
+  color can "#b9bec3"
+  color usb "#b9bec3"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

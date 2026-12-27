@@ -1,0 +1,12 @@
+partdown 3
+part "Tray post" {
+  material "PA12"
+  color "#e9e9e4"
+  bought
+  designation "Nylon hex standoff M3 x 35 mm, female, 5.5 mm across"
+  sketch plan on xy { outline = ngon(6, across: 5.5 mm) }
+  body = extrude(plan, 35 mm)
+  tap_low = hole(body.start, at: [0, 0], thread: "M3", depth: 9 mm)
+  tap_top = hole(body.end, at: [0, 0], thread: "M3", depth: 9 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

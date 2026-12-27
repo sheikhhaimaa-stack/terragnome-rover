@@ -1,0 +1,23 @@
+partdown 3
+part "5 V converter" {
+  material "ABS"
+  mass 20 g
+  color "#1f6fc4"
+  bought
+  designation "XL4015 step-down converter, 5 A, set to 5 V"
+  // rough: outside sizes of a common board, 54 x 24 x 18 mm. The stop button hangs just above, so no taller fits. It stands on a 2 mm insulating pad
+  sketch pad_plan on xy { outline = rect(50 mm, 20 mm, corner: 1 mm) }
+  pad = extrude(pad_plan, 2 mm)
+  sketch board_plan on pad.end { outline = rect(54 mm, 24 mm, corner: 1 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch part_plan on board.end {
+    coil = circle(d: 15 mm, center: [2 mm, 0])
+    can_a = circle(d: 8 mm, center: [-15 mm, 6 mm])
+    can_b = circle(d: 8 mm, center: [18 mm, 6 mm])
+    sink = rect(9 mm, 9 mm, center: [-14 mm, -6 mm])
+  }
+  parts = extrude(part_plan, 16.4 mm)
+  color pad "#e9e9e4"
+  color parts "#26282a"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

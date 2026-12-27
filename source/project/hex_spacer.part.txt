@@ -1,0 +1,13 @@
+partdown 3
+part "Track spacer" {
+  material "6061-T6"
+  color "#c9ced3"
+  bought
+  designation "Hex standoff M5 x {length:mm} mm, female, 8 mm across"
+  param length: length = 56 mm "Length"
+  sketch plan on xy { outline = ngon(6, across: 8 mm) }
+  body = extrude(plan, length)
+  tap_a = hole(body.start, at: [0, 0], thread: "M5", depth: 12 mm)
+  tap_b = hole(body.end, at: [0, 0], thread: "M5", depth: 12 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

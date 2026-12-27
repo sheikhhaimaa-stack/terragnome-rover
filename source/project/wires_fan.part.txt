@@ -1,0 +1,11 @@
+partdown 3
+part "Fan wires" {
+  material "Silicone wire" (density: 0.0032 g/mm3)
+  color "#d23b2f"
+  bought
+  designation ""
+  fan_plus_run = tube(along: spline([[21.00 mm, 136.61 mm, 129.33 mm], [20.00 mm, 136.13 mm, 127.42 mm], [19.50 mm, 133.84 mm, 126.33 mm], [19.50 mm, 130.96 mm, 125.49 mm], [19.50 mm, 128.37 mm, 124.73 mm], [16.00 mm, 126.30 mm, 126.50 mm], [10.00 mm, 126.30 mm, 127.00 mm], [0.00 mm, 125.70 mm, 127.00 mm], [-8.00 mm, 122.60 mm, 126.80 mm], [-10.20 mm, 118.00 mm, 124.00 mm]]), d: 1.2 mm)
+  fan_minus_run = tube(along: spline([[23.00 mm, 136.61 mm, 129.33 mm], [21.00 mm, 136.13 mm, 127.42 mm], [20.50 mm, 133.84 mm, 126.33 mm], [20.50 mm, 130.96 mm, 125.49 mm], [20.50 mm, 128.37 mm, 124.73 mm], [18.00 mm, 124.70 mm, 126.50 mm], [10.00 mm, 124.70 mm, 127.00 mm], [0.50 mm, 124.10 mm, 128.40 mm], [-6.00 mm, 121.60 mm, 128.60 mm], [-7.50 mm, 116.50 mm, 124.00 mm]]), d: 1.2 mm)
+  color fan_minus_run "#17181a"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

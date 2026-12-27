@@ -1,0 +1,23 @@
+partdown 3
+part "Bank lid" {
+  material "6061-T6"
+  color "#ece9df"
+  made by cnc_router then engrave then coat
+  or made by laser then engrave then coat
+  param thick: length = 3 mm in 2..4 mm "Plate thickness"
+  sketch plan on xy { outline = rect(102 mm, 169 mm, corner: 8 mm) }
+  plate = extrude(plan, thick)
+  holes = hole(plate.top, at: [[-44.5 mm, -76 mm], [44.5 mm, -76 mm], [-44.5 mm, 0], [44.5 mm, 0], [-44.5 mm, 76 mm], [44.5 mm, 76 mm]], d: 4.3 mm)
+  // The box hides the hatch, so the name and warnings are here
+  sketch name_plan on plate.top {
+    words = text("TerraGnome", height: 9 mm, font: bold, at: [0, 46 mm], align: center)
+    lift = text("SWITCH OFF BEFORE LIFTING", height: 4 mm, font: bold, at: [0, 24 mm], align: center)
+    charge = text("NEVER CHARGE INSIDE", height: 4 mm, font: bold, at: [0, 8 mm], align: center)
+    pack = text("Batteries max 147 x 49 x 30 mm", height: 3.5 mm, at: [0, -10 mm], align: center)
+    bank = text("Power bank max 149 x 75 x 16 mm", height: 3.5 mm, at: [0, -24 mm], align: center)
+  }
+  name = cut(name_plan, depth: 0.4 mm)
+  color name.floor "#5f8f3e"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame heads = axis(holes, at: plate.top)
+}

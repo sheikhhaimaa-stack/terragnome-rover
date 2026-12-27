@@ -1,0 +1,15 @@
+partdown 3
+part "Motor cut-out" {
+  material "PA66"
+  mass 6 g
+  color "#e8e4d8"
+  bought
+  designation "KSD9700 thermal switch, normally closed, opens at 80 °C, 5 A, with a silicone band for a 36 mm motor"
+  // Meant to open the main relay if a stalled motor gets hot, before it can heat the batteries beside it
+  sketch band_plan on yz(18 mm) { band = circle(d: 38 mm, center: [104.1 mm, 123 mm]) - circle(d: 36 mm, center: [104.1 mm, 123 mm]) }
+  band = extrude(band_plan, 8 mm)
+  sketch case_plan on yz(12 mm) { case = rect(4.5 mm, 8 mm, center: [83.9 mm, 123.0 mm], corner: 1 mm) }
+  case = extrude(case_plan, 20 mm)
+  color band "#c9573a"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

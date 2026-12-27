@@ -1,0 +1,14 @@
+partdown 3
+part "Level converter" {
+  material "ABS"
+  mass 2 g
+  color "#a33b32"
+  bought
+  designation "4-channel 3.3 V to 5 V level converter board, about 16 x 13 mm"
+  sketch plan on xy { outline = rect(16 mm, 13 mm, corner: 0.5 mm) }
+  board = extrude(plan, 2.6 mm)
+  sketch chip_plan on board.end { chips = repeat(rect(3 mm, 2 mm), at: grid(center: [0, 0], count: [4, 1], step: [3.6 mm, 1 mm])) }
+  chips = extrude(chip_plan, 1 mm)
+  color chips "#26282a"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

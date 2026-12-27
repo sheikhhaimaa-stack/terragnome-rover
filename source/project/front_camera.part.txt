@@ -1,0 +1,17 @@
+partdown 3
+part "Front camera" {
+  material "ABS"
+  mass 4 g
+  color "#2f6b45"
+  bought
+  designation "Raspberry Pi Camera Module 3 Wide"
+  sketch board_plan on xy { outline = rect(25 mm, 24 mm, corner: 2 mm) }
+  board = extrude(board_plan, 1.2 mm, down: true)
+  sketch lens_plan on xy { outline = rect(9 mm, 9 mm) }
+  lens_block = extrude(lens_plan, 4 mm)
+  sketch barrel_plan on lens_block.end { outline = circle(d: 7 mm) }
+  barrel = extrude(barrel_plan, 3 mm)
+  color lens_block "#26282a"
+  color barrel "#26282a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

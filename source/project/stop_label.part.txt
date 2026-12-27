@@ -1,0 +1,11 @@
+partdown 3
+part "Stop label" {
+  material "ABS"
+  color "#f0c419"
+  bought
+  designation "Yellow emergency stop ring, 22 mm hole"
+  param length: length = 1 mm "Length"
+  sketch plan on xy { outline = circle(d: 40 mm) - circle(d: 22.2 mm) }
+  body = extrude(plan, length)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

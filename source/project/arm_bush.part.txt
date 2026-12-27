@@ -1,0 +1,13 @@
+partdown 3
+part "Arm bush" {
+  material "POM"
+  color "#d8c24a"
+  bought
+  designation "Flanged plain bearing 12 x 14 x 5 mm, flange 20 x 1 mm, packed with heavy damping grease"
+  // Packed with stiff damping grease, meant to slow the arm the way a shock absorber would
+  sketch flange_plan on xy { outline = circle(d: 20 mm) - circle(d: 12.05 mm) }
+  flange = extrude(flange_plan, 1 mm)
+  sketch body_plan on xy { outline = circle(d: 14 mm) - circle(d: 12.05 mm) }
+  body = extrude(body_plan, 5 mm)
+  frame seat = place(origin: [0, 0, 1 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Camera window" {
+  material "Acrylic" (density: 0.00119 g/mm3)
+  color "#a8cbd8"
+  made by laser
+  or made by cnc_router
+  sketch plan on xy { outline = circle(d: 32 mm) }
+  disc = extrude(plan, 3 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

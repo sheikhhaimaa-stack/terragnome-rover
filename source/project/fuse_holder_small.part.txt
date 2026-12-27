@@ -1,0 +1,14 @@
+partdown 3
+part "Small fuse holder" {
+  material "PA66"
+  mass 5 g
+  color "#26282a"
+  bought
+  designation "Mini blade fuse in an in-line holder, at most 30 x 10 x 10 mm. Two need 3 A fuses and one needs 1 A"
+  sketch plan on xy(-5.0 mm) { outline = rect(9.5 mm, 30 mm, corner: 1.2 mm) }
+  body = extrude(plan, 10 mm)
+  sketch cap_plan on yz(4.75 mm) { cap = rect(12 mm, 7 mm, corner: 1 mm) }
+  cap = cut(cap_plan, depth: 0.8 mm)
+  color cap "#c77bd8"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

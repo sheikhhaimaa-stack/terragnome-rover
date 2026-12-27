@@ -1,0 +1,26 @@
+partdown 3
+part "Belly plate" {
+  material "6061-T6"
+  color "#c9ced3"
+  made by cnc_router then drill
+  or made by laser then drill
+  param thick: length = 3 mm in 2..5 mm "Plate thickness"
+  param clearance: length = 100 mm in 80..110 mm "Height above the ground"
+  // why: the underside stays flat and smooth, so stubble and mud slide past
+  sketch plan on xy(clearance) { outline = rect(135.8 mm, 271 mm) }
+  plate = extrude(plan, thick)
+  bar_holes = hole(plate.bottom, at: [[-63 mm, -75 mm], [-63 mm, -25 mm], [-63 mm, 25 mm], [-63 mm, 75 mm], [63 mm, -75 mm], [63 mm, -25 mm], [63 mm, 25 mm], [63 mm, 75 mm]], d: 4.3 mm, countersink_d: 8.4 mm)
+  tray_holes = hole(plate.bottom, at: [[-52.75 mm, 72 mm], [52.75 mm, 72 mm], [-52.75 mm, 29 mm], [52.75 mm, 29 mm], [-52.75 mm, -50 mm], [52.75 mm, -50 mm]], d: 3.3 mm, countersink_d: 6.4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base_turned = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame bar_heads = axis(bar_holes, at: plate.bottom)
+  frame tray_heads = axis(tray_holes, at: plate.bottom)
+  frame tray_posts = axis(tray_holes, at: plate.top)
+  frame low_bar_right = place(origin: [63 mm, 0, 108 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame low_bar_left = place(origin: [-63 mm, 0, 108 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame top_bar_right = place(origin: [63 mm, 0, 179 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame top_bar_left = place(origin: [-63 mm, 0, 179 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nose_seat = place(origin: [0, -140 mm, 100 mm], z: [0, -0.95956898, 0.28147357], x: [1, 0, 0])
+  frame tail_seat = place(origin: [0, 140 mm, 100 mm], z: [0, 0.95956898, 0.28147357], x: [-1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Button-head screw" {
+  material "304 stainless"
+  color "#a9aeb3"
+  bought
+  designation "ISO 7380 M{size:mm} x {length:mm}, stainless"
+  param size: length = 4 mm in 3..8 mm "Thread"
+  param length: length = 10 mm in 5..80 mm "Length"
+  let head_d = [5.7 mm, 7.6 mm, 9.5 mm, 0 mm, 0 mm, 14 mm][(size - 3 mm) / 1 mm]
+  let head_h = [1.65 mm, 2.2 mm, 2.75 mm, 0 mm, 0 mm, 4.4 mm][(size - 3 mm) / 1 mm]
+  let key = [2 mm, 2.5 mm, 3 mm, 0 mm, 0 mm, 5 mm][(size - 3 mm) / 1 mm]
+  sketch shank_plan on xy { outline = circle(d: size) }
+  shank = extrude(shank_plan, length, down: true)
+  sketch dome on xz { half = path([0, 0], line([head_d / 2, 0]), arc([key * 0.75, head_h], radius: head_d * 0.55, way: ccw), line([0, head_h])) }
+  head = revolve(dome, axis: y)
+  sketch key_plan on head.top { socket = ngon(6, across: key) }
+  socket = cut(key_plan, depth: head_h * 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

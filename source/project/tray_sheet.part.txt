@@ -1,0 +1,15 @@
+partdown 3
+part "Tray underlay" {
+  material "Silicone rubber" (density: 0.0012 g/mm3)
+  color "#8a5a44"
+  made by cut
+  // Smooth and insulating, so no screw head or wire end under the boards can press into a battery
+  sketch plan on xy { outline = rect(96 mm, 136 mm, center: [0, -13 mm], corner: 4 mm) }
+  sheet = extrude(plan, 1 mm, down: true)
+  sketch cable_plan on sheet.top { slots = repeat(rect(12 mm, 25 mm), at: [[-46.5 mm, 32 mm], [46.5 mm, 32 mm]]) }
+  cable_slots = cut(cable_plan)
+  // Leaves room for the heat switch that rests on both batteries
+  sketch switch_plan on sheet.top { window = rect(26 mm, 13 mm, center: [0, -13 mm], corner: 1 mm) }
+  switch_window = cut(switch_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

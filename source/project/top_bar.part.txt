@@ -1,0 +1,12 @@
+partdown 3
+part "Top frame bar" {
+  material "6061-T6"
+  color "#c9ced3"
+  made by saw then drill then thread
+  param length: length = 202 mm "Length"
+  sketch plan on xz(length / 2) { outline = rect(10 mm, 10 mm) }
+  bar = extrude(plan, length, down: true)
+  side_taps = hole(bar.right, at: [[-67 mm, 0], [-31 mm, 0], [31 mm, 0], [67 mm, 0]], thread: "M4")
+  face_taps = hole(bar.top, at: [[0, -85 mm], [0, -49 mm], [0, -13 mm], [0, 23 mm], [0, 59 mm], [0, 95 mm]], thread: "M4")
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

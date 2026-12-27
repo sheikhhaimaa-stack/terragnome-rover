@@ -1,0 +1,13 @@
+partdown 3
+part "Camera cable, nose end" {
+  material "PET film" (density: 0.00138 g/mm3)
+  color "#f2f2ea"
+  bought
+  designation "Raspberry Pi 5 camera cable, 22-way to 15-way (Standard-Mini), 300 mm. A Pi 4 would need the 15-way cable"
+  // Runs on its edge under the deck, folds down behind the camera, and turns in to it
+  sketch run_plan on xy(160.5 mm) { run = stroke([[-2 mm, -89 mm], [-2 mm, -95 mm], [-0.24 mm, -99.24 mm], [4 mm, -101 mm], [56 mm, -101 mm]], width: 0.4 mm) }
+  run = extrude(run_plan, 16 mm)
+  sketch drop_plan on yz(40 mm) { drop = stroke([[-101.45 mm, 176.5 mm], [-101.45 mm, 135 mm], [-102.2 mm, 132.2 mm], [-105.6 mm, 131.2 mm]], width: 0.4 mm) }
+  drop = extrude(drop_plan, 16 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

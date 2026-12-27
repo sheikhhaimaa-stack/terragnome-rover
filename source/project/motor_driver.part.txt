@@ -1,0 +1,22 @@
+partdown 3
+part "Motor driver" {
+  material "ABS"
+  mass 66 g
+  color "#a5302b"
+  bought
+  designation "BTS7960 (IBT-2) 43 A motor driver, 50 x 50 x 43 mm"
+  sketch foot_plan on xy { feet = repeat(circle(d: 6 mm), at: grid(center: [0, 0], count: [2, 2], step: [40 mm, 40 mm])) }
+  feet = extrude(foot_plan, 6 mm)
+  sketch board_plan on xy(5 mm) { outline = rect(50 mm, 50 mm, corner: 2 mm) }
+  board = extrude(board_plan, 2 mm)
+  sketch sink_plan on xz(-20 mm) {
+    base = rect(34 mm, 4 mm, center: [0, 9 mm])
+    fins = repeat(rect(1.6 mm, 34 mm, center: [0, 26 mm]), at: row(from: [-16 mm, 0], to: [16 mm, 0], count: 9))
+  }
+  heat_sink = extrude(sink_plan, 40 mm)
+  sketch terminal_plan on xy(6 mm) { block = rect(40 mm, 8 mm, center: [0, -20.5 mm]) }
+  terminals = extrude(terminal_plan, 10 mm)
+  color heat_sink "#8f959b"
+  color terminals "#3f8a4c"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

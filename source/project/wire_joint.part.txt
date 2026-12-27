@@ -1,0 +1,15 @@
+partdown 3
+part "Wire joint" {
+  param wide: length = 8.4 mm in 6..12 mm "Width"
+  param long: length = 14 mm in 8..20 mm "Length"
+  param high: length = 5 mm in 3..8 mm "Height"
+  material "PA66"
+  mass 2 g
+  color "#8f1d17"
+  bought
+  designation ""
+  // Wires soldered together, with heat-shrink over the joint
+  sketch plan on xy { outline = rect(wide, long, corner: 1.5 mm) }
+  body = extrude(plan, high, from: -high / 2)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

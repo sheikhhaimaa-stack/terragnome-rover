@@ -1,0 +1,14 @@
+partdown 3
+part "Relay control board" {
+  material "FR-4 glass epoxy" (density: 0.00185 g/mm3)
+  mass 9 g
+  color "#b9813f"
+  made by solder
+  // rough: a piece of perforated board with an IRLZ44N transistor, a 10 kΩ resistor, a 1N4007 diode and a screw terminal, wrapped in heat-shrink
+  sketch plan on xy { outline = rect(30 mm, 20 mm, corner: 1 mm) }
+  board = extrude(plan, 2.6 mm)
+  sketch part_plan on board.end { parts = rect(10 mm, 5 mm, center: [-8 mm, 5 mm]) + rect(15 mm, 8 mm, center: [5 mm, -5 mm]) + rect(8 mm, 3 mm, center: [6 mm, 6 mm]) }
+  parts = extrude(part_plan, 11.4 mm)
+  color parts "#33363a"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

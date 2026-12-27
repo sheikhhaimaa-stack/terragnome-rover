@@ -1,0 +1,36 @@
+partdown 3
+part "Raspberry Pi 5 with cooler" {
+  material "ABS"
+  mass 90 g
+  color "#2f7a4a"
+  bought
+  designation "Raspberry Pi 5, 4 or 8 GB, with its Active Cooler"
+  // why: the user chose the Pi 5, but funding may change that. A Pi 4 has the same board size and the same four holes, 58 x 49 mm apart
+  sketch foot_plan on xy { feet = repeat(circle(d: 5 mm), at: [[-24.5 mm, -39 mm], [24.5 mm, -39 mm], [-24.5 mm, 19 mm], [24.5 mm, 19 mm]]) }
+  // why: 16 mm lifts it clear of the motor controller underneath, and still leaves its cooler air below the hatch
+  feet = extrude(foot_plan, 16 mm)
+  sketch board_plan on feet.end { outline = rect(56 mm, 85 mm, corner: 3 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch port_plan on board.end {
+    a = rect(16 mm, 21 mm, center: [-18 mm, 34.5 mm])
+    b = rect(15 mm, 18 mm, center: [0, 36 mm])
+    c = rect(15 mm, 18 mm, center: [18 mm, 36 mm])
+  }
+  ports = extrude(port_plan, 16 mm)
+  // rough: the Pi 5's cooler, taken as 14.5 mm above the board. The maker's drawing gives 13.7 mm for the cooler
+  sketch cooler_plan on board.end { outline = rect(42.5 mm, 60 mm, center: [0, -8 mm], corner: 3 mm) - rect(13 mm, 7 mm, center: [-15.5 mm, 2 mm]) }
+  cooler = extrude(cooler_plan, 14.5 mm)
+  sketch fan_plan on cooler.end { fan = circle(d: 28 mm, center: [6 mm, -16 mm]) - circle(d: 11 mm, center: [6 mm, -16 mm]) }
+  fan = cut(fan_plan, depth: 3 mm)
+  sketch header_plan on board.end { header = rect(5 mm, 51 mm, center: [24.6 mm, -10 mm]) }
+  header = extrude(header_plan, 8.5 mm)
+  // The camera socket, with its cable on edge
+  sketch socket_plan on board.end { socket = rect(16.5 mm, 3 mm, center: [-18 mm, 2 mm]) }
+  camera_socket = extrude(socket_plan, 3 mm)
+  color camera_socket "#e9e2cf"
+  color header "#26282a"
+  color feet "#e9e9e4"
+  color ports "#b9bec3"
+  color cooler "#c9ced3"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

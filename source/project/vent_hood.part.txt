@@ -1,0 +1,28 @@
+partdown 3
+part "Vent hood" {
+  material "PETG"
+  color "#ece9df"
+  made by print
+  // The same part twice: the one on the tail holds the exhaust fan, the one on the nose holds the foam filter.
+  // Air passes only through the bottom, so rain and mud thrown at it hit the front wall.
+  param deep: length = 14 mm in 10..18 mm "Space in front of the fan or filter"
+  // y is up the sloped plate, z is straight out of it, and the middle of the plate's opening is at the origin
+  sketch wall_plan on xy {
+    outline = rect(43.8 mm, 44.4 mm, center: [0, -0.3 mm], corner: [3 mm, 3 mm, 0, 0]) - rect(40.6 mm, 44.8 mm, center: [0, -2.1 mm])
+  }
+  walls = extrude(wall_plan, 10.6 mm + deep)
+  sketch front_plan on xy(10.6 mm + deep) { outline = rect(43.8 mm, 44.4 mm, center: [0, -0.3 mm], corner: [3 mm, 3 mm, 0, 0]) }
+  front = extrude(front_plan, 1.6 mm)
+  // The fan or filter rests against these two rails
+  sketch rail_plan on xy(10.6 mm) { rails = rect(2.4 mm, 42.8 mm, center: [19.2 mm, -1.1 mm]) + rect(2.4 mm, 42.8 mm, center: [-19.2 mm, -1.1 mm]) }
+  rails = extrude(rail_plan, 1.6 mm)
+  // why: two small stops keep the fan up. The foam squeezes past them, so it pulls out without a tool
+  sketch stop_plan on xy(2 mm) { stops = rect(1.4 mm, 1.6 mm, center: [19.7 mm, -21.4 mm]) + rect(1.4 mm, 1.6 mm, center: [-19.7 mm, -21.4 mm]) }
+  stops = extrude(stop_plan, 8 mm)
+  sketch flange_plan on xy { ears = rect(10.4 mm, 16 mm, center: [26.3 mm, 0], corner: [0, 3 mm, 3 mm, 0]) + rect(10.4 mm, 16 mm, center: [-26.3 mm, 0], corner: [3 mm, 0, 0, 3 mm]) }
+  flanges = extrude(flange_plan, 3 mm)
+  screw_holes = hole(flanges.top, at: [[-26.9 mm, 0], [26.9 mm, 0]], d: 3.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 26.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame heads = axis(screw_holes, at: flanges.top)
+}

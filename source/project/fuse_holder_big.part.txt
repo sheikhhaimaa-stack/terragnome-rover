@@ -1,0 +1,14 @@
+partdown 3
+part "Battery fuse holder" {
+  material "PA66"
+  mass 9 g
+  color "#26282a"
+  bought
+  designation "15 A blade fuse in a sealed in-line holder, at most 34 x 16 x 11 mm"
+  sketch plan on xy(-8.0 mm) { outline = rect(10.6 mm, 34 mm, corner: 1.2 mm) }
+  body = extrude(plan, 16 mm)
+  sketch cap_plan on yz(5.3 mm) { cap = rect(14 mm, 12 mm, corner: 1 mm) }
+  cap = cut(cap_plan, depth: 0.8 mm)
+  color cap "#35a0e8"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

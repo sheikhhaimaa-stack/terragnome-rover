@@ -1,0 +1,11 @@
+partdown 3
+part "Mast cap" {
+  material "PA12"
+  color "#33363a"
+  bought
+  designation "2020 end cap, black, rounded"
+  sketch plan on xy { outline = rect(20 mm, 20 mm, corner: 3 mm) }
+  cap = extrude(plan, 4 mm)
+  soft = fillet(edges(cap.top, cap.sides), 2.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

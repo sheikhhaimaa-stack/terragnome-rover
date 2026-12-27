@@ -1,0 +1,16 @@
+partdown 3
+part "Main fuse" {
+  material "ABS"
+  mass 20 g
+  color "#c98a1b"
+  bought
+  designation "20 A main blade fuse in a sealed in-line holder"
+  // Meant to cut the batteries off if a cable shorts. It stands on end, so its two thick leads leave from the top with room to bend.
+  // Lift it out and unclip its cap to change the fuse
+  sketch box_plan on xy { outline = rect(20 mm, 34 mm, corner: 2 mm) }
+  box = extrude(box_plan, 14 mm)
+  sketch fuse_plan on box.end { outline = rect(16 mm, 20 mm, center: [0, -2 mm], corner: 1.5 mm) }
+  fuse_cap = extrude(fuse_plan, 6 mm)
+  color fuse_cap "#33363a"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

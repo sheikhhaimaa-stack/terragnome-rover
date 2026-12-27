@@ -1,0 +1,13 @@
+partdown 3
+part "Set screw" {
+  material "304 stainless"
+  color "#8d9399"
+  bought
+  designation "ISO 4029 M4 x {length:mm} cup point, steel class 45H"
+  param length: length = 6 mm in 4..12 mm "Length"
+  sketch plan on xy { outline = circle(d: 4 mm) }
+  body = extrude(plan, length)
+  sketch key_plan on body.end { socket = ngon(6, across: 2 mm) }
+  socket = cut(key_plan, depth: 2.5 mm)
+  frame tip = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

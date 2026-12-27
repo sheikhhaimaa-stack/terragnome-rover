@@ -1,0 +1,34 @@
+partdown 3
+part "Drive axle" {
+  material "304 stainless"
+  color "#a9aeb3"
+  made by turn then drill then thread
+  or made by turn then drill then thread, material "1018 steel"
+  param big_d: length = 12 mm in 10..14 mm "Diameter in the sprocket"
+  param collar_d: length = 20 mm in 16..24 mm "Collar"
+  param shaft_d: length = 6 mm in 5..8 mm "Motor shaft"
+  param bearing_d: length = 8 mm in 6..10 mm "Bearing seat"
+  // The sprocket rides on the thick part, and its far end runs in the outer bearing
+  sketch big_plan on xy { outline = circle(d: big_d) }
+  body = extrude(big_plan, 48.9 mm)
+  sketch end_plan on body.end { outline = circle(d: bearing_d) }
+  bearing_seat = extrude(end_plan, 4.1 mm)
+  // The collar gives the set screws enough thread
+  sketch collar_plan on xy { outline = circle(d: collar_d) }
+  collar = extrude(collar_plan, 11 mm)
+  // The motor shaft plugs in here, so the bearing takes the track's pull and not the gearbox
+  frame inner_end = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  motor_socket = hole(inner_end, at: [0, 0], d: shaft_d, depth: 14 mm)
+  end_bevel = chamfer(edges(bearing_seat.end, bearing_seat.sides), 0.5 mm)
+  // Two set screws at right angles grip the motor shaft, one of them on its flat
+  frame side_a = place(origin: [collar_d / 2, 0, 5.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame side_b = place(origin: [0, collar_d / 2, 5.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  set_screw_a = hole(side_a, at: [0, 0], thread: "M4", depth: 8 mm)
+  set_screw_b = hole(side_b, at: [0, 0], thread: "M4", depth: 8 mm)
+  // The cross-bolt goes right through axle and sprocket
+  frame bolt_side = place(origin: [big_d / 2, 0, 22 mm], z: [1, 0, 0], x: [0, 1, 0])
+  cross_hole = hole(bolt_side, at: [0, 0], d: 4.2 mm)
+  frame base = place(origin: [0, 0, -1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_a = place(origin: [shaft_d / 2, 0, 5.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_b = place(origin: [0, shaft_d / 2, 5.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

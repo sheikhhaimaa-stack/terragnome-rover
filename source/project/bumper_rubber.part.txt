@@ -1,0 +1,12 @@
+partdown 3
+part "Bumper rubber" {
+  material "EPDM rubber" (density: 0.00115 g/mm3)
+  color "#26282a"
+  bought
+  or made by cut
+  designation "Rubber angle strip 20 x 16 x 3 mm, 266 mm long, short leg trimmed to 8 mm"
+  // Covers the bar's face and lower edge, so no metal edge meets a leg
+  sketch side_plan on yz(-133 mm) { outline = rect(20 mm, 3 mm, center: [-25 mm, 23.5 mm]) + rect(3 mm, 8 mm, center: [-33.5 mm, 21 mm]) }
+  strip = extrude(side_plan, 266 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

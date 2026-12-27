@@ -1,0 +1,12 @@
+partdown 3
+part "Wheel spacer" {
+  material "6061-T6"
+  color "#c9ced3"
+  bought
+  or made by saw then drill, material "6061-T6"
+  designation "Spacer 8.2 x 12 x {length:mm} mm"
+  param length: length = 5 mm "Length"
+  sketch plan on xy { outline = circle(d: 12 mm) - circle(d: 8.2 mm) }
+  body = extrude(plan, length)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

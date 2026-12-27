@@ -1,0 +1,21 @@
+partdown 3
+part "Idler wheel" {
+  material "PA12"
+  color "#e2ded2"
+  bought
+  or made by machine, material "Acetal" (density: 0.00141 g/mm3)
+  designation "Idler wheel 60 x 46 mm for 608 bearings, grooved"
+  param outer_d: length = 60 mm "Diameter"
+  param width: length = 46 mm in 32..50 mm "Width"
+  let land = (width - 20 mm) / 2
+
+  // The groove in the middle clears the teeth of the track
+  sketch half on xz { half = polygon([[8 mm, 0], [outer_d / 2 - 1 mm, 0], [outer_d / 2, 1 mm], [outer_d / 2, land], [outer_d / 2 - 9.5 mm, land], [outer_d / 2 - 9.5 mm, width - land], [outer_d / 2, width - land], [outer_d / 2, width - 1 mm], [outer_d / 2 - 1 mm, width], [8 mm, width]]) }
+  wheel = revolve(half, axis: y)
+
+  // A bearing sits in each end
+  bearing_seats_in = hole(wheel.bottom, at: [0, 0], d: 22 mm, depth: 7 mm)
+  bearing_seats_out = hole(wheel.top, at: [0, 0], d: 22 mm, depth: 7 mm)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame middle = place(origin: [0, 0, width / 2], z: [0, 0, 1], x: [1, 0, 0])
+}

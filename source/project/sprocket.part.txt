@@ -1,0 +1,44 @@
+partdown 3
+part "Drive sprocket" {
+  material "Acetal" (density: 0.00141 g/mm3, modulus: 2800 MPa, yield: 60 MPa)
+  color "#e2ded2"
+  made by machine then drill
+  or made by print(walls: 6, infill: 60), material "PA12", warning "A printed sprocket wears and may split at its cross-bolt"
+  param outer_d: length = 60 mm in 50..70 mm "Diameter"
+  param bore_d: length = 12 mm in 8..14 mm "Bore"
+  param width: length = 46 mm in 30..50 mm "Width"
+
+  sketch drum_plan on xy { outline = circle(d: outer_d) - circle(d: bore_d) }
+  drum = extrude(drum_plan, width)
+
+  // Eight pockets take the teeth of the track
+  frame pocket_side = place(origin: [30 mm, 0, 23 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch pocket_plan on pocket_side { pocket = rect(12.4 mm, 20 mm, corner: 2 mm) }
+  tooth_pocket = cut(pocket_plan, depth: 9.5 mm)
+  tooth_pockets = spin(tooth_pocket, count: 8, about: z)
+
+  // The inner side is open, to make room for the axle's collar
+  sketch dish_plan_in on drum.start { ring = circle(d: 38 mm) }
+  dish_inner = cut(dish_plan_in, depth: 13 mm)
+  sketch dish_plan on drum.end { ring = circle(d: 38 mm) - circle(d: 22 mm) }
+  dish_outer = cut(dish_plan, depth: 9 mm)
+
+  // why: a cross-bolt carries the motor's torque from the axle into the sprocket
+  frame bolt_side = place(origin: [21 mm, 0, 23 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame nut_side = place(origin: [-21 mm, 0, 23 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  cross_hole = hole(bolt_side, at: [0, 0], d: 4.2 mm)
+  head_pocket = hole(bolt_side, at: [0, 0], d: 8.6 mm, depth: 5.5 mm)
+  sketch nut_plan on nut_side { slot = slot(from: [-2 mm, 0], to: [2 mm, 0], width: 7.2 mm) }
+  nut_pocket = cut(nut_plan, depth: 5.5 mm)
+
+  // A hex key reaches the axle's set screws through these
+  frame key_side_a = place(origin: [30 mm, 0, 6.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame key_side_b = place(origin: [0, 30 mm, 6.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  key_hole_a = hole(key_side_a, at: [0, 0], d: 5 mm, depth: 12 mm)
+  key_hole_b = hole(key_side_b, at: [0, 0], d: 5 mm, depth: 12 mm)
+
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.850355, -0.526209, 0])
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt_head = place(origin: [15.5 mm, 0, 23 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame bolt_nut = place(origin: [-15.5 mm, 0, 23 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

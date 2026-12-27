@@ -1,0 +1,13 @@
+partdown 3
+part "Tilt knob" {
+  material "304 stainless"
+  mass 9 g
+  color "#c9ced3"
+  bought
+  designation "Action camera thumb screw, M5 x 17"
+  sketch shank_plan on xy { outline = circle(d: 5 mm) }
+  shank = extrude(shank_plan, 17 mm)
+  sketch knob_plan on xy { outline = circle(d: 15 mm) - spin(circle(d: 3 mm, center: [8 mm, 0]), count: 10) }
+  knob = extrude(knob_plan, 8 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

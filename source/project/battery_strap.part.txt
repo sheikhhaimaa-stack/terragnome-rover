@@ -1,0 +1,13 @@
+partdown 3
+part "Battery strap" {
+  material "Nylon webbing" (density: 0.0009 g/mm3)
+  color "#2c2e30"
+  bought
+  designation "Hook-and-loop battery strap, 20 mm wide, 300 mm long, with a rubber grip"
+  // rough: drawn as a loop pulled tight round the base and both batteries
+  sketch plan on xz(-10 mm) {
+    outline = rect(102.4 mm, 33.4 mm, center: [0, 16.7 mm], corner: 1.5 mm) - rect(100 mm, 31 mm, center: [0, 16.7 mm], corner: 0.5 mm)
+  }
+  loop = extrude(plan, 20 mm)
+  frame base = place(origin: [0, 0, 1.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

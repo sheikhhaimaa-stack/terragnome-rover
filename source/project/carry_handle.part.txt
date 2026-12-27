@@ -1,0 +1,26 @@
+partdown 3
+part "Carry handle" {
+  material "5052-H32" (density: 0.00268 g/mm3, modulus: 70300 MPa, yield: 160 MPa)
+  color "#ece9df"
+  made by cnc_router then bend then coat
+  or made by laser then bend then coat
+  param width: length = 114 mm in 100..130 mm "Width"
+  param rise: length = 75 mm in 44..90 mm "Height above the bend"
+  // Leans 8 degrees outwards, clear of the camera and the stop button
+  let ty = 0.911068
+  let tz = 0.412256
+  // One plate, bent to stand upright. It shares the screws of the nose or tail, so lifting pulls on the frame bar and never on the hatch.
+  sketch side_plan on yz(-width / 2) {
+    outline = stroke([[63 mm, 2 mm], [76 mm, 2 mm], [76 mm + ty * rise, 2 mm + tz * rise]], width: 4 mm)
+  }
+  body = extrude(side_plan, width)
+  screw_holes = hole(body.top.near([0, 71 mm, 4 mm]), at: [[-48 mm, 71 mm], [0, 71 mm], [48 mm, 71 mm]], d: 4.3 mm)
+  // why: tall enough for a hand to pass over the power bank box. Room for a gloved hand, well away from the tracks
+  frame window_side = place(origin: [0, 76 mm + ty * (rise - 31 mm), 2 mm + tz * (rise - 31 mm)], z: [0, -tz, ty], x: [1, 0, 0])
+  sketch window_plan on window_side { grip_hole = slot(from: [-30 mm, 0], to: [30 mm, 0], width: 34 mm) }
+  grip_window = cut(window_plan, depth: 10 mm, both: true)
+  // No sharp edge where fingers pull
+  soft_edge = chamfer(edges(grip_window, body), 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame heads = axis(screw_holes, at: body.top.near([0, 71 mm, 4 mm]))
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Bumper bar" {
+  material "6061-T6"
+  color "#5f8f3e"
+  made by cnc_router then drill then coat
+  or made by laser then drill then coat
+  param width: length = 266 mm in 240..268 mm "Width"
+  // Leans like the nose, so its lower edge meets a leg or a stone first, wherever along its width it is hit
+  sketch plan on xy(18 mm) { outline = rect(width, 17.5 mm, center: [0, -23.25 mm], corner: 7 mm) }
+  bar = extrude(plan, 4 mm)
+  screw_holes = hole(bar.top, at: [[-48 mm, -23.25 mm], [-36 mm, -23.25 mm], [36 mm, -23.25 mm], [48 mm, -23.25 mm]], d: 4.3 mm, countersink_d: 8.4 mm)
+  soft_edge = chamfer(edges(bar.top, bar.sides), 0.8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame swing = place(origin: [0, 4.5 mm, 12 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame heads = axis(screw_holes, at: bar.top)
+}

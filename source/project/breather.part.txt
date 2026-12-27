@@ -1,0 +1,11 @@
+partdown 3
+part "Breather vent" {
+  material "PA12"
+  mass 4 g
+  color "#33363a"
+  bought
+  designation "M12 x 1.5 breather vent, IP68"
+  sketch profile on xz { half = polygon([[0, -10 mm], [6 mm, -10 mm], [6 mm, 0], [8.5 mm, 0], [8.5 mm, 5 mm], [7 mm, 6.5 mm], [0, 6.5 mm]]) }
+  body = revolve(profile, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

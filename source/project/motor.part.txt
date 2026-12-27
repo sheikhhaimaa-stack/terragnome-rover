@@ -1,0 +1,22 @@
+partdown 3
+part "Gear motor" {
+  material "1018 steel"
+  mass 205 g
+  color "#7d8288"
+  bought
+  designation "DFRobot FIT0403 (GB37Y3530-12V-90EN) gear motor with encoder, 12 V, 122 rpm, 90:1"
+  // From the maker: 37 mm gearbox, 6 mm shaft 15.5 mm long, six M3 holes 15.5 mm apart, screws no deeper than 3 mm
+  // rough: the maker gives no body length. 70 mm is a guess from the 3530 motor type. Measure yours before you cut the plates.
+  sketch gearbox_plan on yz(68 mm) { outline = circle(d: 37 mm, center: [104.1 mm, 123 mm]) }
+  gearbox = extrude(gearbox_plan, 26 mm, down: true)
+  sketch can_plan on yz(42.5 mm) { outline = circle(d: 35.8 mm, center: [104.1 mm, 123 mm]) }
+  can = extrude(can_plan, 31 mm, down: true)
+  sketch encoder_plan on yz(12 mm) { outline = circle(d: 32 mm, center: [104.1 mm, 123 mm]) }
+  encoder = extrude(encoder_plan, 14 mm, down: true)
+  sketch boss_plan on gearbox.start { outline = circle(d: 12 mm, center: [109 mm, 118 mm]) }
+  boss = extrude(boss_plan, 6 mm)
+  sketch shaft_plan on boss.end { outline = circle(d: 6 mm, center: [109 mm, 118 mm]) }
+  shaft = extrude(shaft_plan, 15.5 mm)
+  screw_taps = hole(gearbox.start, at: [[119.030566 mm, 118.837286 mm], [115.170299 mm, 133.848893 mm], [100.239733 mm, 138.011607 mm], [89.169434 mm, 127.162714 mm], [93.029701 mm, 112.151107 mm], [107.960267 mm, 107.988393 mm]], thread: "M3", depth: 3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

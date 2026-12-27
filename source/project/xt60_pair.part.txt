@@ -1,0 +1,13 @@
+partdown 3
+part "XT60 plug pair" {
+  material "PA66"
+  mass 7 g
+  color "#f2c21b"
+  bought
+  designation "XT60 plug and socket, the pair together 33 x 16 x 8.4 mm"
+  sketch plan on xy(-4.2 mm) { outline = rect(33 mm, 16 mm, corner: 1.2 mm) }
+  body = extrude(plan, 8.4 mm)
+  sketch seam_plan on xy(4.2 mm) { seam = rect(0.8 mm, 16 mm) }
+  seam = cut(seam_plan, depth: 0.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

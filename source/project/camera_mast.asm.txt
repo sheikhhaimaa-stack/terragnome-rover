@@ -1,0 +1,33 @@
+partdown 3
+assembly "Camera mast" {
+  use mast = part("mast.part")
+  use cap = part("mast_cap.part")
+  use brackets = part("mast_bracket.part", copies: 2)
+  use bracket_screws = part("button_screw.part", copies: 2, size: 5 mm, length: 8 mm)
+  use bracket_nuts = part("slot_nut.part", copies: 2)
+  use slide = part("camera_mount.part")
+  use slide_screws = part("button_screw.part", copies: 2, size: 5 mm, length: 12 mm)
+  use slide_nuts = part("slot_nut.part", copies: 2)
+  use camera = part("action_camera.part")
+  use knob = part("thumb_screw.part")
+  // The camera's fingers have plain holes, so the knob needs its own nut to pull against
+  use knob_nut = part("nut.part", size: 5 mm)
+
+  joint cap_place = fixed(mast.foot, cap.base, same_way: true, offset_a: place(origin: [0, 0, 220 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint bracket_rear = fixed(mast.foot, brackets[0].base, same_way: true, offset_a: place(origin: [0, 10 mm, 0], z: [0, 0, 1], x: [1, 0, 0]))
+  joint bracket_front = fixed(mast.foot, brackets[1].base, same_way: true, offset_a: place(origin: [0, -10 mm, 0], z: [0, 0, 1], x: [-1, 0, 0]))
+  joint screw_rear = fixed(brackets[0].mast_head, bracket_screws[0].seat, same_way: true)
+  joint screw_front = fixed(brackets[1].mast_head, bracket_screws[1].seat, same_way: true)
+  joint nut_rear = fixed(brackets[0].mast_head, bracket_nuts[0].seat, same_way: true, offset_a: place(origin: [0, 0, -5.2 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint nut_front = fixed(brackets[1].mast_head, bracket_nuts[1].seat, same_way: true, offset_a: place(origin: [0, 0, -5.2 mm], z: [0, 0, 1], x: [1, 0, 0]))
+
+  // Lens height above the ground is this slide plus 237 mm
+  joint height = prismatic(mast.slide, slide.base, limit: 0..162 mm, at: 114 mm, same_way: true)
+  joint tilt = revolute(slide.pivot, camera.pivot, limit: 0..60 deg, at: 30 deg, same_way: true)
+  joint slide_screw_place = fixed(slide.heads, slide_screws.seat, same_way: true)
+  joint slide_nut_place = fixed(slide.heads, slide_nuts.seat, same_way: true, offset_a: place(origin: [0, 0, -10.2 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint knob_place = fixed(slide.pivot, knob.base, same_way: true, offset_a: place(origin: [0, 0, -4.8 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint knob_nut_place = fixed(slide.pivot, knob_nut.base, same_way: true, offset_a: place(origin: [0, 0, 4.8 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  fit nut_threads = threaded(bracket_screws, bracket_nuts)
+  fit slide_threads = threaded(slide_screws, slide_nuts)
+}

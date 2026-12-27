@@ -1,0 +1,23 @@
+partdown 3
+part "Camera mast" {
+  material "6063-T5" (density: 0.0027 g/mm3)
+  color "#c9ced3"
+  bought
+  or made by saw
+  designation "2020 aluminium extrusion, {length:mm} mm"
+  param length: length = 220 mm in 120..300 mm "Mast length"
+  // The slots let the camera slide to any height
+  sketch plan on xy {
+    body = rect(20 mm, 20 mm, corner: 1.5 mm)
+    mouth = rect(6.2 mm, 3 mm, center: [0, 9 mm])
+    pocket = polygon([[-5.5 mm, 8 mm], [5.5 mm, 8 mm], [5.5 mm, 6.3 mm], [2.8 mm, 3.9 mm], [-2.8 mm, 3.9 mm], [-5.5 mm, 6.3 mm]])
+    grooves = spin(mouth + pocket, count: 4)
+    core = circle(d: 4 mm)
+    outline = body - grooves - core
+  }
+  profile = extrude(plan, length)
+  // One screw comes up through the deck into the middle of the mast
+  foot_tap = hole(profile.start, at: [0, 0], thread: "M5", depth: 18 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame slide = place(origin: [-10 mm, 0, 12 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

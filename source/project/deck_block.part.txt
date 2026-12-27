@@ -1,0 +1,13 @@
+partdown 3
+part "Deck block" {
+  material "6061-T6"
+  color "#c9ced3"
+  made by saw then drill then thread
+  param length: length = 26 mm in 20..40 mm "Length"
+  // Joins the deck to the outer guard, so the fender can't be pushed into the track
+  sketch plan on xy { outline = rect(10 mm, length, center: [-5 mm, 0]) }
+  block = extrude(plan, 8 mm, down: true)
+  top_taps = hole(block.top, at: [[-5 mm, -8 mm], [-5 mm, 8 mm]], thread: "M4")
+  side_tap = hole(block.right, at: [0, -4 mm], thread: "M4")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Stop loop wires, on the tray" {
+  material "Silicone wire" (density: 0.0032 g/mm3)
+  color "#2f8fe0"
+  bought
+  designation ""
+  stop_front_run = tube(along: spline([[-61.35 mm, -20.58 mm, 145.13 mm], [-61.02 mm, -19.60 mm, 144.51 mm], [-59.93 mm, -17.27 mm, 142.95 mm], [-58.72 mm, -14.15 mm, 140.82 mm], [-55.29 mm, -11.71 mm, 139.32 mm], [-49.97 mm, -10.16 mm, 138.58 mm], [-45.56 mm, -9.57 mm, 138.35 mm], [-41.11 mm, -9.73 mm, 138.26 mm], [-36.69 mm, -10.28 mm, 138.10 mm], [-32.28 mm, -10.96 mm, 137.93 mm], [-27.87 mm, -11.63 mm, 137.77 mm], [-23.45 mm, -12.19 mm, 137.63 mm], [-19.01 mm, -12.63 mm, 137.53 mm], [-14.56 mm, -12.92 mm, 137.49 mm], [-11.70 mm, -13.00 mm, 137.50 mm], [-11.30 mm, -13.00 mm, 137.50 mm], [-10.10 mm, -13.00 mm, 137.50 mm]]), d: 1.6 mm)
+  stop_rear_run = tube(along: spline([[61.29 mm, -25.21 mm, 146.70 mm], [61.03 mm, -24.32 mm, 145.94 mm], [60.09 mm, -22.04 mm, 143.96 mm], [59.02 mm, -18.83 mm, 141.33 mm], [56.21 mm, -15.88 mm, 139.45 mm], [51.12 mm, -13.56 mm, 138.55 mm], [46.78 mm, -12.07 mm, 138.30 mm], [42.24 mm, -11.33 mm, 138.26 mm], [37.65 mm, -11.15 mm, 138.10 mm], [33.05 mm, -11.30 mm, 137.93 mm], [28.46 mm, -11.67 mm, 137.77 mm], [23.87 mm, -12.12 mm, 137.63 mm], [19.29 mm, -12.56 mm, 137.53 mm], [14.70 mm, -12.89 mm, 137.49 mm], [11.70 mm, -13.00 mm, 137.50 mm], [11.30 mm, -13.00 mm, 137.50 mm], [10.10 mm, -13.00 mm, 137.50 mm]]), d: 1.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

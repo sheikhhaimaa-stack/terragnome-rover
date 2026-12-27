@@ -1,0 +1,13 @@
+partdown 3
+part "Battery" {
+  material "Lithium cells" (density: 0.0023 g/mm3)
+  mass 432 g
+  color "#5b6470"
+  bought
+  designation "3S 11.1 V 5200 mAh LiPo, XT60, at most 147 x 49 x 30 mm"
+  // Drawn at the size two Pakistani shops list, 146 x 49 x 29 mm
+  sketch plan on xy { outline = rect(49 mm, 146 mm, corner: 4 mm) }
+  body = extrude(plan, 29 mm)
+  soft = fillet(edges(body.top, body.sides), 2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

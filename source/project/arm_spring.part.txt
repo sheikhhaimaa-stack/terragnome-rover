@@ -1,0 +1,14 @@
+partdown 3
+part "Arm spring" {
+  material "302 stainless" (density: 0.0079 g/mm3)
+  color "#7f868d"
+  bought
+  designation "Torsion spring, 3.0 mm stainless wire, 15 mm inside, 4.6 turns, about 3.0 N m per radian, legs 16 and 32 mm, bent end {hook:mm} mm"
+  param tang: length = -9.7 mm in -14..-4 mm "Bent end"
+  let hook = 0 mm - tang
+  // rough: legs are drawn at the ride height. One presses the arm down, and the other pushes up on the stop rod.
+  coil = tube(along: helix(d: 18 mm, pitch: 3.15 mm, turns: 4.595024, hand: left, about: place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.715801, -0.698304, 0])), d: 3.0 mm)
+  arm_leg = tube(along: [[5.743903 mm, -7.000541 mm, 0], [15.5 mm, 3 mm, 0], [15.5 mm, 3 mm, tang]], d: 2.9 mm, bend: 1.6 mm)
+  rod_leg = tube(along: [[-2.774291 mm, 8.619937 mm, 14.474324 mm], [29.507646 mm, 15.187986 mm, 14.474324 mm]], d: 2.9 mm)
+  frame middle = place(origin: [0, 0, 16.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

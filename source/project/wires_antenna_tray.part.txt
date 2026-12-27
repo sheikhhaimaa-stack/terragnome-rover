@@ -1,0 +1,9 @@
+partdown 3
+part "Antenna wires, on the tray" {
+  material "Silicone wire" (density: 0.0032 g/mm3)
+  color "#7b8088"
+  bought
+  designation ""
+  antenna_run = tube(along: spline([[35.77 mm, 81.82 mm, 179.71 mm], [36.79 mm, 81.22 mm, 179.50 mm], [39.27 mm, 79.54 mm, 178.94 mm], [42.67 mm, 76.71 mm, 178.01 mm], [45.78 mm, 73.55 mm, 176.97 mm], [48.60 mm, 70.16 mm, 175.79 mm], [51.12 mm, 66.55 mm, 174.46 mm], [53.33 mm, 62.78 mm, 172.95 mm], [55.21 mm, 58.87 mm, 171.31 mm], [56.71 mm, 54.80 mm, 169.57 mm], [57.70 mm, 50.61 mm, 167.80 mm], [58.02 mm, 46.30 mm, 166.07 mm], [57.57 mm, 41.99 mm, 164.47 mm], [56.42 mm, 37.74 mm, 163.04 mm], [54.82 mm, 33.62 mm, 161.78 mm], [52.88 mm, 29.61 mm, 160.67 mm], [50.67 mm, 25.73 mm, 159.73 mm], [48.20 mm, 22.01 mm, 158.94 mm], [45.49 mm, 18.42 mm, 158.36 mm], [42.53 mm, 15.04 mm, 158.02 mm], [39.29 mm, 11.92 mm, 157.89 mm], [35.84 mm, 9.05 mm, 157.87 mm], [32.21 mm, 6.39 mm, 157.90 mm], [28.47 mm, 3.91 mm, 157.96 mm], [24.61 mm, 1.59 mm, 158.00 mm], [20.68 mm, -0.58 mm, 158.02 mm], [16.71 mm, -2.65 mm, 157.69 mm], [13.19 mm, -4.41 mm, 155.71 mm], [12.00 mm, -5.00 mm, 153.20 mm], [11.97 mm, -5.02 mm, 152.80 mm], [12.00 mm, -5.00 mm, 151.60 mm]]), d: 1.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

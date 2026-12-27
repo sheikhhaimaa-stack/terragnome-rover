@@ -1,0 +1,9 @@
+partdown 3
+part "Data wires, in the box" {
+  material "Silicone wire" (density: 0.0032 g/mm3)
+  color "#ffd92e"
+  bought
+  designation ""
+  gate_run = tube(along: spline([[-35.10 mm, -89.00 mm, 181.60 mm], [-36.30 mm, -88.99 mm, 181.65 mm], [-36.70 mm, -89.00 mm, 181.60 mm], [-38.87 mm, -89.42 mm, 179.96 mm], [-38.00 mm, -90.49 mm, 175.89 mm], [-34.88 mm, -91.35 mm, 172.73 mm], [-31.10 mm, -92.15 mm, 167.74 mm], [-27.12 mm, -92.95 mm, 162.01 mm], [-23.16 mm, -93.61 mm, 157.50 mm], [-19.38 mm, -94.32 mm, 155.02 mm], [-15.92 mm, -95.71 mm, 152.68 mm], [-13.40 mm, -98.16 mm, 150.10 mm], [-12.73 mm, -100.64 mm, 148.54 mm], [-12.85 mm, -101.69 mm, 147.97 mm]]), d: 1.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Power bank wires" {
+  material "Silicone wire" (density: 0.0032 g/mm3)
+  color "#ff8c1a"
+  bought
+  designation ""
+  bank_plus_run = tube(along: spline([[28.60 mm, 45.00 mm, 206.50 mm], [28.60 mm, 45.00 mm, 201.99 mm], [28.60 mm, 45.01 mm, 194.94 mm], [28.80 mm, 44.02 mm, 188.87 mm], [30.00 mm, 38.02 mm, 185.32 mm], [33.00 mm, 30.02 mm, 184.82 mm], [34.60 mm, 23.52 mm, 183.89 mm], [35.00 mm, 20.21 mm, 178.95 mm], [35.00 mm, 19.60 mm, 173.00 mm], [35.00 mm, 19.60 mm, 169.75 mm]]), d: 2.0 mm)
+  bank_minus_run = tube(along: spline([[31.60 mm, 45.00 mm, 206.50 mm], [31.60 mm, 45.01 mm, 202.00 mm], [31.61 mm, 45.08 mm, 195.06 mm], [31.83 mm, 43.15 mm, 190.11 mm], [31.66 mm, 36.28 mm, 187.36 mm], [30.69 mm, 28.48 mm, 186.89 mm], [30.22 mm, 22.66 mm, 184.98 mm], [30.16 mm, 20.64 mm, 179.88 mm], [30.00 mm, 19.60 mm, 173.00 mm], [30.00 mm, 19.60 mm, 169.75 mm]]), d: 2.0 mm)
+  color bank_minus_run "#17181a"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

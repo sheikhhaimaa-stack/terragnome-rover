@@ -1,0 +1,13 @@
+partdown 3
+part "Front camera holder" {
+  material "PETG"
+  color "#d9dcd8"
+  made by print
+  or made by machine, material "Acetal" (density: 0.00141 g/mm3)
+  // A wedge that keeps the front camera level behind the sloped nose. Fix it to the window with clear silicone.
+  sketch side_plan on yz(34.5 mm) { outline = polygon([[-125.516905 mm, 128.057797 mm], [-118.198593 mm, 153.00659 mm], [-107 mm, 153.00659 mm], [-107 mm, 128.057797 mm]]) }
+  wedge = extrude(side_plan, 27 mm)
+  sight = hole(wedge.back, at: [-48 mm, 140.532194 mm], d: 15 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame camera_seat = place(origin: [48 mm, -107 mm, 140.532194 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

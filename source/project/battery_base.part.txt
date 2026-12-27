@@ -1,0 +1,14 @@
+partdown 3
+part "Battery base" {
+  material "FR-4 glass epoxy" (density: 0.00185 g/mm3)
+  color "#c9c08a"
+  made by cnc_router
+  // Two straps pass under this plate and round both batteries, to hold them down without crushing them
+  sketch plan on xy { outline = rect(114 mm, 149 mm, center: [0, -9.5 mm], corner: 5 mm) }
+  plate = extrude(plan, 2 mm)
+  post_holes = hole(plate.top, at: [[-52.75 mm, -72 mm], [52.75 mm, -72 mm], [-52.75 mm, -29 mm], [52.75 mm, -29 mm], [-52.75 mm, 50 mm], [52.75 mm, 50 mm]], d: 3.3 mm)
+  sketch strap_plan on plate.top { slots = repeat(rect(2.4 mm, 24 mm, corner: 1 mm), at: [[-50.6 mm, -52 mm], [50.6 mm, -52 mm], [-50.6 mm, 33.5 mm], [50.6 mm, 33.5 mm]]) }
+  strap_slots = cut(strap_plan)
+  frame bottom_side = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame posts = axis(post_holes, at: plate.top)
+}

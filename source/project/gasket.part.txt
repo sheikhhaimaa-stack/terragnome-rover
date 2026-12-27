@@ -1,0 +1,13 @@
+partdown 3
+part "Hatch gasket" {
+  material "EPDM rubber" (density: 0.00115 g/mm3)
+  color "#3a3c3e"
+  made by cut
+  param thick: length = 3 mm in 1..4 mm "Thickness"
+  sketch plan on xy { outline = rect(136 mm, 164 mm, corner: 10 mm) - rect(115 mm, 146 mm, corner: 8 mm) }
+  body = extrude(plan, thick)
+  // Punched smaller than the screws, so the rubber grips them and they stay in the hatch when undone
+  holes = hole(body.top, at: [[-63 mm, -72 mm], [-63 mm, 0], [-63 mm, 72 mm], [63 mm, -72 mm], [63 mm, 0], [63 mm, 72 mm]], d: 3.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top_side = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+}

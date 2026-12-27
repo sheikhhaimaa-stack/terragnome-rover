@@ -1,0 +1,24 @@
+partdown 3
+part "Bumper arm" {
+  material "5052-H32" (density: 0.00268 g/mm3, modulus: 70300 MPa, yield: 160 MPa)
+  color "#c9ced3"
+  made by cnc_router then bend then thread
+  or made by laser then bend then thread
+  // The two arms are cut alike and bent opposite ways: 1 is the right one, -1 the left
+  param side: count = 1 in -1..1
+  let near = side * 62.5 mm - 2 mm
+  sketch arm_plan on yz(near) {
+    top = slot(from: [4.5 mm, 12 mm], to: [-9.5 mm, 13 mm], width: 13 mm)
+    foot = polygon([[-5 mm, 7 mm], [-5 mm, 18 mm], [-31 mm, 18 mm], [-31 mm, 13 mm], [-23 mm, 9 mm], [-13.5 mm, 7 mm]])
+    outline = top + foot
+  }
+  arm = extrude(arm_plan, 4 mm)
+  sketch foot_plan on xy(14 mm) { outline = rect(31.5 mm, 15.5 mm, center: [side * 48.75 mm, -23.25 mm]) }
+  foot = extrude(foot_plan, 4 mm)
+  inner_bend = fillet(edges(foot.bottom, arm, concave), 4 mm)
+  pivot = hole(arm.right, at: [4.5 mm, 12 mm], d: 5.3 mm)
+  pin_tap = hole(arm.right, at: [-8.7 mm, 14 mm], thread: "M4")
+  foot_taps = hole(foot.top, at: [[side * 36 mm, -23.25 mm], [side * 48 mm, -23.25 mm]], thread: "M4")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin = place(origin: [side * 64.5 mm, -8.7 mm, 14 mm], z: [side, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Mast bracket" {
+  material "6061-T6"
+  color "#c9ced3"
+  bought
+  designation "2020 corner bracket, 20 x 20 x 17 mm, M5"
+  sketch side_plan on yz(-8.5 mm) {
+    angle = polygon([[0, 0], [20 mm, 0], [20 mm, 3 mm], [3 mm, 3 mm], [3 mm, 20 mm], [0, 20 mm]])
+    outline = angle
+  }
+  body = extrude(side_plan, 17 mm)
+  sketch web_plan on yz(-8.5 mm) { web = polygon([[2 mm, 2 mm], [18 mm, 2 mm], [2 mm, 18 mm]]) }
+  web_a = extrude(web_plan, 2 mm)
+  web_b = extrude(web_plan, 2 mm, from: 15 mm)
+  foot_hole = hole(body.top.near([0, 12 mm, 3 mm]), at: [0, 12 mm], d: 5.3 mm)
+  mast_hole = hole(body.back.near([0, 3 mm, 12 mm]), at: [0, 12 mm], d: 5.3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot_head = place(origin: [0, 12 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame mast_head = place(origin: [0, 3 mm, 12 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

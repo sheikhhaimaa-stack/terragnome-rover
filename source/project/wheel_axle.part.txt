@@ -1,0 +1,14 @@
+partdown 3
+part "Wheel axle" {
+  material "304 stainless"
+  color "#a9aeb3"
+  made by turn then drill then thread
+  or bought
+  designation "8 mm shaft, {length:mm} mm long, M5 thread in both ends"
+  param length: length = 46 mm in 30..60 mm "Length"
+  sketch plan on xy { outline = circle(d: 8 mm) }
+  shaft = extrude(plan, length)
+  tap_in = hole(shaft.start, at: [0, 0], thread: "M5", depth: 11 mm)
+  tap_out = hole(shaft.end, at: [0, 0], thread: "M5", depth: 11 mm)
+  frame middle = place(origin: [0, 0, length / 2], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+assembly "Front bumper" {
+  use bar = part("bumper_bar.part")
+  use rubber = part("bumper_rubber.part")
+  use right_arm = part("bumper_arm.part", side: 1)
+  use left_arm = part("bumper_arm.part", side: -1)
+  use bar_screws = part("flat_screw.part", copies: 4, size: 4 mm, length: 12 mm)
+  // Each pin moves in a slot of the bracket and presses one switch
+  use right_pin = part("button_screw.part", size: 4 mm, length: 14 mm)
+  use left_pin = part("button_screw.part", size: 4 mm, length: 14 mm)
+
+  joint rubber_place = fixed(bar.base, rubber.base, same_way: true)
+  joint right_arm_place = fixed(bar.base, right_arm.base, same_way: true)
+  joint left_arm_place = fixed(bar.base, left_arm.base, same_way: true)
+  joint bar_screw_place = fixed(bar.heads, bar_screws.seat, same_way: true)
+  joint right_pin_place = fixed(right_arm.pin, right_pin.seat, same_way: true)
+  joint left_pin_place = fixed(left_arm.pin, left_pin.seat, same_way: true)
+  fit right_threads = threaded(bar_screws, right_arm)
+  fit left_threads = threaded(bar_screws, left_arm)
+  fit right_pin_thread = threaded(right_pin, right_arm)
+  fit left_pin_thread = threaded(left_pin, left_arm)
+}

@@ -1,0 +1,37 @@
+partdown 3
+part "Outer track guard" {
+  material "6061-T6"
+  color "#5f8f3e"
+  made by cnc_router then coat
+  or made by laser then coat
+  or made by waterjet then coat
+  param thick: length = 3 mm in 2..5 mm "Plate thickness"
+  param pivot_y: length = 54.09 mm "Between the arm pivots"
+
+  // Reaches up to 2 mm below the deck, so a finger can't reach the moving track from the side. It also holds the far end of every axle
+  sketch outline_plan on yz(127 mm) {
+    guard = polygon([[-121 mm, 23 mm], [121 mm, 23 mm], [148 mm, 108 mm], [148 mm, 167 mm], [138 mm, 182 mm], [-138 mm, 182 mm], [-148 mm, 167 mm], [-148 mm, 108 mm]], corner: [16 mm, 16 mm, 14 mm, 8 mm, 8 mm, 8 mm, 8 mm, 14 mm])
+    tab_front = rect(26 mm, 30 mm, center: [-95 mm, 169 mm])
+    tab_rear = rect(26 mm, 30 mm, center: [35 mm, 169 mm])
+    outline = guard + tab_front + tab_rear
+  }
+  plate = extrude(outline_plan, thick)
+
+  pivot_holes = hole(plate.right, at: row(from: [-pivot_y, 82 mm], to: [pivot_y, 82 mm], count: 3), d: 8.2 mm)
+  sketch slot_plan on plate.right { slot = slot(from: [-110.5 mm, 118 mm], to: [-103 mm, 118 mm], width: 8.4 mm) }
+  idler_slot = cut(slot_plan)
+  bearing_seat = hole(plate.right, at: [109 mm, 118 mm], d: 16 mm)
+  spacer_holes = hole(plate.right, at: [[-81.134487 mm, 84.88 mm], [-27.044829 mm, 84.88 mm], [27.044829 mm, 84.88 mm], [81.134487 mm, 84.88 mm]], d: 5.3 mm)
+  // Screws into the blocks that hold up the deck
+  block_holes = hole(plate.right, at: [[-95 mm, 180 mm], [35 mm, 180 mm]], d: 4.3 mm)
+  // Mud and water leave through the slanted slots
+  sketch vent_plan on plate.right { slots = repeat(slot(from: [-5 mm, 99 mm], to: [7 mm, 121 mm], width: 9 mm), at: [[-52 mm, 0], [-26 mm, 0], [0, 0], [26 mm, 0], [52 mm, 0]]) }
+  mud_slots = cut(vent_plan)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot_heads = axis(pivot_holes, at: plate.right)
+  frame idler_head = place(origin: [130 mm, -109 mm, 118 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame bearing_in = place(origin: [127 mm, 109 mm, 118 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame spacer_heads = axis(spacer_holes, at: plate.right)
+  frame block_heads = axis(block_holes, at: plate.right)
+}

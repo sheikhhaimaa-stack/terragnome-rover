@@ -1,0 +1,18 @@
+partdown 3
+part "Low-voltage cut-off" {
+  material "ABS"
+  mass 60 g
+  color "#2b3f73"
+  bought
+  designation "XY-CD60 low-voltage cut-off, 6 to 60 V, set to open at 9.9 V"
+  // Drawn at the size sellers list, 79 x 43 x 38 mm
+  sketch case_plan on xy { outline = rect(79 mm, 43 mm, corner: 2 mm) }
+  case = extrude(case_plan, 35 mm)
+  sketch screen_plan on case.end { screen = rect(38 mm, 20 mm, center: [-10 mm, 0], corner: 1 mm) }
+  screen = extrude(screen_plan, 1 mm)
+  sketch key_plan on case.end { keys = repeat(circle(d: 5 mm), at: [[22 mm, -8 mm], [22 mm, 0], [22 mm, 8 mm]]) }
+  keys = extrude(key_plan, 3 mm)
+  color screen "#bfe3c4"
+  color keys "#33363a"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Lock nut" {
+  material "304 stainless"
+  color "#a9aeb3"
+  bought
+  designation "DIN 985 M{size:mm} nylon lock nut, stainless"
+  param size: length = 8 mm in 4..8 mm "Thread"
+  let across = [7 mm, 8 mm, 0 mm, 0 mm, 13 mm][(size - 4 mm) / 1 mm]
+  let high = [5 mm, 5 mm, 0 mm, 0 mm, 8 mm][(size - 4 mm) / 1 mm]
+  sketch plan on xy { outline = ngon(6, across: across) }
+  body = extrude(plan, high)
+  bore = hole(body.top, at: [0, 0], d: size)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

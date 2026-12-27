@@ -1,0 +1,36 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T14:49:34Z"
+ },
+ "title": "TerraGnome tracked rover",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Drive down a muddy wheat lane"
+  },
+  {
+   "title": "Build it",
+   "about": "Cut the plates and buy the rest"
+  },
+  {
+   "title": "Compare torque",
+   "about": "Which motor pulls it out of mud?"
+  },
+  {
+   "title": "Check sinking",
+   "about": "Ground pressure on soft wet soil"
+  },
+  {
+   "title": "Test drop",
+   "about": "Does a short drop bend the wheels?"
+  }
+ ],
+ "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-24T21:54:09.656Z"}
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Camera cable, Pi end" {
+  material "PET film" (density: 0.00138 g/mm3)
+  color "#f2f2ea"
+  bought
+  designation ""
+  sketch run_plan on xy(160.5 mm) { run = stroke([[-2 mm, -33.6 mm], [-2 mm, -88.8 mm]], width: 0.4 mm) }
+  run = extrude(run_plan, 16 mm)
+  // It turns down beside the cooler, into the camera socket
+  sketch end_plan on xy(164.2 mm) { end = stroke([[-2 mm, -15.2 mm], [-2 mm, -34 mm]], width: 0.4 mm) }
+  socket_end = extrude(end_plan, 12.3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

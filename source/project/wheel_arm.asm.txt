@@ -1,0 +1,27 @@
+partdown 3
+assembly "Sprung wheel" {
+  // Every road wheel has the same arms. The narrower gap lets two pairs share one pivot
+  param gap: length = 46 mm in 34..48 mm "Between the two arms"
+  use far = part("swing_arm.part", gap: gap)
+  use near = part("swing_arm.part", gap: gap)
+  use bushes = part("arm_bush.part", copies: 2)
+  use axle = part("wheel_axle.part", length: gap)
+  use axle_screws = part("flat_screw.part", copies: 2, size: 5 mm, length: 12 mm)
+  use bearings = part("bearing_608.part", copies: 2)
+  use spacers = part("spacer.part", copies: 2, length: gap / 2 - 17 mm)
+  use sleeve = part("spacer.part", length: 20 mm)
+  use spring = part("arm_spring.part", tang: 13.3 mm - gap / 2)
+  joint near_place = fixed(far.middle, near.middle_under, same_way: true)
+  joint bush_far = fixed(far.bush_seat, bushes[0].seat, same_way: true)
+  joint bush_near = fixed(near.bush_seat, bushes[1].seat, same_way: true)
+  joint axle_place = fixed(far.wheel_middle, axle.middle, same_way: true)
+  joint screw_far = fixed(far.screw_seat, axle_screws[0].seat, same_way: true)
+  joint screw_near = fixed(near.screw_seat, axle_screws[1].seat, same_way: true)
+  joint bearing_near = fixed(far.wheel_middle, bearings[0].base, same_way: true, offset_a: place(origin: [0, 0, -17 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint bearing_far = fixed(far.wheel_middle, bearings[1].base, same_way: true, offset_a: place(origin: [0, 0, 10 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint spacer_far = fixed(far.wheel_middle, spacers[0].base, same_way: true, offset_a: place(origin: [0, 0, 17 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint spacer_near = fixed(far.wheel_middle, spacers[1].base, same_way: true, offset_a: place(origin: [0, 0, -gap / 2], z: [0, 0, 1], x: [1, 0, 0]))
+  joint sleeve_place = fixed(far.wheel_middle, sleeve.base, same_way: true, offset_a: place(origin: [0, 0, -10 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint spring_place = fixed(far.middle, spring.middle, same_way: true)
+  fit axle_threads = threaded(axle_screws, axle)
+}

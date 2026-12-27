@@ -1,0 +1,10 @@
+partdown 3
+part "Bumper spring" {
+  material "302 stainless" (density: 0.0079 g/mm3)
+  color "#b9bec3"
+  bought
+  designation "Compression spring, 0.9 mm stainless wire, 10 mm outside, 17 mm long when free, 5 working coils, about 1.7 N per mm"
+  // rough: drawn squeezed to its 14 mm at rest, with plain ends
+  coil = tube(along: helix(d: 9.1 mm, pitch: 2.1 mm, turns: 6.1, hand: right, about: place(origin: [0, 0, 0.55 mm], z: [0, 0, 1], x: [1, 0, 0])), d: 0.9 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

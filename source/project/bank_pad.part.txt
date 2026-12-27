@@ -1,0 +1,10 @@
+partdown 3
+part "Bank foam pad" {
+  material "EVA foam" (density: 0.00012 g/mm3)
+  color "#5a5f63"
+  made by cut
+  // Keeps the bank off the warm floor and stops it rattling
+  sketch plan on xy { outline = rect(60 mm, 20 mm) }
+  body = extrude(plan, 1.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,59 @@
+partdown 3
+part "Deck with fenders" {
+  material "6061-T6"
+  color "#ece9df"
+  made by cnc_router then drill then coat
+  or made by laser then drill then coat
+  param thick: length = 4 mm in 3..5 mm "Plate thickness"
+  param width: length = 268 mm in 240..300 mm "Width"
+  param length: length = 300 mm in 260..310 mm "Length"
+  // why: 3 mm bent too easily round the mast when the camera was knocked
+  // One plate closes the box and reaches out over both tracks, so nothing drops into them
+  sketch plan on xy(175 mm) {
+    sheet = rect(width, length, corner: 24 mm)
+    front_notch = rect(130 mm, 60 mm, center: [0, -145.94 mm], corner: 8 mm)
+    rear_notch = rect(130 mm, 60 mm, center: [0, 145.94 mm], corner: 8 mm)
+    opening = rect(115 mm, 146 mm, center: [0, -13 mm], corner: 8 mm)
+    outline = sheet - front_notch - rear_notch - opening
+  }
+  plate = extrude(plan, thick)
+  // These lie flush, so the hatch and its gasket sit flat on them
+  bar_holes = hole(plate.top, at: [[-63 mm, -49 mm], [-63 mm, 23 mm], [-63 mm, 95 mm], [63 mm, -49 mm], [63 mm, 23 mm], [63 mm, 95 mm]], d: 4.3 mm, countersink_d: 8.4 mm)
+  block_holes = hole(plate.top, at: [[122 mm, 27 mm], [122 mm, 43 mm], [122 mm, -103 mm], [122 mm, -87 mm], [-122 mm, -43 mm], [-122 mm, -27 mm], [-122 mm, 87 mm], [-122 mm, 103 mm]], d: 4.3 mm)
+  // The hatch's screws pass through into the frame bars
+  hatch_holes = hole(plate.top, at: [[-63 mm, -85 mm], [-63 mm, -13 mm], [-63 mm, 59 mm], [63 mm, -85 mm], [63 mm, -13 mm], [63 mm, 59 mm]], d: 4.3 mm)
+  stop_hole = hole(plate.top, at: [-21.5 mm, 89.6 mm], d: 22.4 mm)
+  breather_hole = hole(plate.top, at: [45 mm, 90 mm], d: 12.3 mm)
+  antenna_hole = hole(plate.top, at: [15 mm, 90 mm], d: 6.5 mm)
+  // Screws for the rubber flaps at the four fender ends
+  flap_holes = hole(plate.top, at: [[85 mm, -127 mm], [113 mm, -127 mm], [85 mm, 127 mm], [113 mm, 127 mm], [-113 mm, 127 mm], [-85 mm, 127 mm], [-113 mm, -127 mm], [-85 mm, -127 mm]], d: 4.3 mm)
+  mast_holes = hole(plate.top, at: [[114 mm, 63 mm], [114 mm, 107 mm], [114 mm, 85 mm]], d: 5.3 mm)
+  // No sharp edge where hands and leaves touch
+  soft_edge = chamfer(edges(plate.top, plate.sides), 0.8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flap_heads = axis(flap_holes, at: plate.bottom)
+  frame flap_a = place(origin: [99 mm, -138 mm, 175 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame flap_b = place(origin: [99 mm, 138 mm, 175 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame flap_c = place(origin: [-99 mm, 138 mm, 175 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame flap_d = place(origin: [-99 mm, -138 mm, 175 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame strip_a = place(origin: [99 mm, -127 mm, 175 mm + thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame strip_b = place(origin: [99 mm, 127 mm, 175 mm + thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame strip_c = place(origin: [-99 mm, 127 mm, 175 mm + thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame strip_d = place(origin: [-99 mm, -127 mm, 175 mm + thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame bar_heads = axis(bar_holes, at: plate.top)
+  frame block_heads = axis(block_holes, at: plate.top)
+  frame block_front_right = place(origin: [127 mm, -95 mm, 175 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame block_rear_right = place(origin: [127 mm, 35 mm, 175 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame block_front_left = place(origin: [-127 mm, -35 mm, 175 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame block_rear_left = place(origin: [-127 mm, 95 mm, 175 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame hatch_seat = place(origin: [0, -13 mm, 175 mm + thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame stop_seat = place(origin: [-21.5 mm, 89.6 mm, 175 mm + thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame breather_seat = place(origin: [45 mm, 90 mm, 175 mm + thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame antenna_seat = place(origin: [15 mm, 90 mm, 175 mm + thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame mast_seat = place(origin: [114 mm, 85 mm, 175 mm + thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame bracket_rear = place(origin: [114 mm, 95 mm, 175 mm + thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame bracket_front = place(origin: [114 mm, 75 mm, 175 mm + thick], z: [0, 0, 1], x: [-1, 0, 0])
+  frame mast_nuts = axis(mast_holes, at: plate.bottom)
+  frame mast_core = place(origin: [114 mm, 85 mm, 175 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

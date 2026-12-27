@@ -1,0 +1,11 @@
+partdown 3
+part "WiFi antenna" {
+  material "ABS"
+  mass 12 g
+  color "#2b2d2f"
+  bought
+  designation "2.4 GHz WiFi antenna with an IPEX (U.FL) to panel-mount cable, IP65, for a 6.5 mm hole"
+  sketch profile on xz { half = polygon([[0, -8 mm], [3.1 mm, -8 mm], [3.1 mm, 0], [5.5 mm, 0], [5.5 mm, 8 mm], [5 mm, 10 mm], [5 mm, 24 mm], [4 mm, 30 mm], [3.4 mm, 92 mm], [0, 95 mm]]) }
+  body = revolve(profile, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

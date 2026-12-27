@@ -1,0 +1,13 @@
+partdown 3
+part "Slot nut" {
+  material "304 stainless"
+  color "#9aa0a6"
+  bought
+  designation "M5 slot nut (T nut) for 2020 aluminium profile. Buy it with the mast, from a CNC or 3D printer parts shop"
+  sketch plan on xy { outline = rect(10 mm, 9 mm, corner: 1 mm) }
+  body = extrude(plan, 1.5 mm, down: true)
+  sketch low_plan on body.end { outline = rect(6 mm, 9 mm) }
+  low = extrude(low_plan, 1.5 mm)
+  tap = hole(body.start, at: [0, 0], thread: "M5")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

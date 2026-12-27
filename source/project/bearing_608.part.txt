@@ -1,0 +1,15 @@
+partdown 3
+part "Wheel bearing" {
+  material "304 stainless"
+  color "#8d9399"
+  bought
+  designation "608-2RS, 8 x 22 x 7 mm, stainless"
+  sketch plan on xy { outline = circle(d: 22 mm) - circle(d: 8 mm) }
+  body = extrude(plan, 7 mm)
+  // Recessed rubber seals
+  sketch seal_top on body.end { ring = circle(d: 18.5 mm) - circle(d: 12 mm) }
+  seal_a = cut(seal_top, depth: 0.5 mm)
+  sketch seal_low on body.start { ring = circle(d: 18.5 mm) - circle(d: 12 mm) }
+  seal_b = cut(seal_low, depth: 0.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

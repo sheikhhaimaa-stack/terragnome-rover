@@ -1,0 +1,18 @@
+partdown 3
+part "Exhaust fan" {
+  material "ABS"
+  mass 18 g
+  color "#2e3236"
+  bought
+  designation "12 V DC fan, 40 x 40 x 10 mm, 2 wires, about 0.15 A"
+  // It blows outward, so the box draws clean air in through the nose filter
+  sketch frame_plan on xy { outline = rect(40 mm, 40 mm, corner: 2 mm) - circle(d: 37 mm) - repeat(circle(d: 3.4 mm), at: grid(count: [2, 2], step: [32 mm, 32 mm])) }
+  shell = extrude(frame_plan, 10 mm)
+  sketch hub_plan on xy(1 mm) {
+    hub = circle(d: 20 mm)
+    arms = rect(38 mm, 2 mm) + rect(2 mm, 38 mm)
+    outline = hub + arms
+  }
+  rotor = extrude(hub_plan, 8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

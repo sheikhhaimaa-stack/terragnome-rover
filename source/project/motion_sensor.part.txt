@@ -1,0 +1,16 @@
+partdown 3
+part "Motion sensor" {
+  material "ABS"
+  mass 2 g
+  color "#5b46b8"
+  bought
+  designation "GY-521 board with MPU6050 motion sensor, about 21 x 16 mm, without its pins fitted"
+  // rough: outside size of a common board. The wires are soldered straight on, and 1 mm of stiff double-sided tape holds it
+  sketch plan on xy { outline = rect(21 mm, 16 mm, corner: 0.5 mm) }
+  tape = extrude(plan, 1 mm)
+  board = extrude(plan, 1.6 mm, from: 1 mm)
+  sketch chip_plan on board.end { chips = rect(4 mm, 4 mm) + rect(3 mm, 1.6 mm, center: [6 mm, 3 mm]) }
+  chips = extrude(chip_plan, 1 mm)
+  color chips "#26282a"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

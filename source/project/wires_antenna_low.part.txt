@@ -1,0 +1,9 @@
+partdown 3
+part "Antenna wires, in the box" {
+  material "Silicone wire" (density: 0.0032 g/mm3)
+  color "#7b8088"
+  bought
+  designation ""
+  antenna_run = tube(along: spline([[15.00 mm, 90.00 mm, 175.90 mm], [14.96 mm, 90.00 mm, 174.70 mm], [15.00 mm, 90.00 mm, 174.30 mm], [16.32 mm, 89.99 mm, 171.08 mm], [20.43 mm, 89.75 mm, 167.13 mm], [24.91 mm, 89.08 mm, 167.84 mm], [29.12 mm, 87.77 mm, 170.44 mm], [32.83 mm, 85.45 mm, 172.53 mm], [34.83 mm, 83.19 mm, 173.26 mm], [35.44 mm, 82.16 mm, 173.46 mm]]), d: 1.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

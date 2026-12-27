@@ -1,0 +1,12 @@
+partdown 3
+part "Box air temperature sensor" {
+  material "304 stainless"
+  mass 10 g
+  color "#c3c8cc"
+  bought
+  designation "DS18B20 waterproof probe, 6 x 50 mm, 3 wires"
+  // Lies on the tray in the box's air. It should warn you of a clogged filter before the 60 °C switch stops the rover
+  sketch plan on xz(-25 mm) { outline = circle(d: 6 mm, center: [0, 3 mm]) }
+  probe = extrude(plan, 50 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

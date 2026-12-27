@@ -1,0 +1,25 @@
+partdown 3
+part "Power bank box" {
+  material "PETG"
+  mass 120 g
+  color "#ece9df"
+  made by print
+  or made by machine, material "Acetal" (density: 0.00141 g/mm3)
+  // Its own sealed box on the hatch, away from the heat of the electronics. White, so the sun warms it less
+  sketch plan on xy { outline = rect(102 mm, 169 mm, corner: 8 mm) }
+  block = extrude(plan, 21 mm)
+  // Room for a bank of up to 149 x 75 x 16 mm, and 14 mm at the back for its plug
+  sketch room_plan on block.top { room = rect(76 mm, 163 mm, corner: 4 mm) }
+  room = cut(room_plan, depth: 18.4 mm)
+  // For brass M4 inserts, melted in with a soldering iron
+  lid_holes = hole(block.top, at: [[-44.5 mm, -76 mm], [44.5 mm, -76 mm], [-44.5 mm, 0], [44.5 mm, 0], [-44.5 mm, 76 mm], [44.5 mm, 76 mm]], d: 5.6 mm, depth: 8.5 mm)
+  foot_holes = hole(block.bottom, at: [[-44.5 mm, 33.5 mm], [44.5 mm, 33.5 mm], [-44.5 mm, -66.5 mm], [44.5 mm, -66.5 mm]], d: 5.6 mm, depth: 8.5 mm)
+  // The only way in from the electronics. Seal it round the lead with silicone
+  lead_hole = hole(block.bottom, at: [30 mm, -74.5 mm], d: 8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bank_seat = place(origin: [0, -6.8 mm, 4.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame rim = place(origin: [0, 0, 21 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame lid_inserts = axis(lid_holes, at: block.top)
+  frame foot_inserts = axis(foot_holes, at: block.bottom)
+}

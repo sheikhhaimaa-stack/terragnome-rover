@@ -1,0 +1,12 @@
+partdown 3
+part "Drive bearing" {
+  material "304 stainless"
+  color "#8d9399"
+  bought
+  designation "F688-2RS flanged bearing, 8 x 16 x 5 mm, stainless"
+  sketch flange_plan on xy { outline = circle(d: 18 mm) - circle(d: 8 mm) }
+  flange = extrude(flange_plan, 1.1 mm, down: true)
+  sketch body_plan on xy { outline = circle(d: 16 mm) - circle(d: 8 mm) }
+  body = extrude(body_plan, 3.9 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

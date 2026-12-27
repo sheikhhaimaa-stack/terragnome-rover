@@ -1,0 +1,19 @@
+partdown 3
+part "Bumper switch" {
+  material "ABS"
+  mass 7 g
+  color "#2a2c2f"
+  bought
+  designation "Sealed microswitch, IP67, 28 x 16 x 10 mm, with a long hinged lever and wire leads, 3 A or more at 12 V"
+  // rough: a common sealed microswitch. Use its COM and NC leads, so a push opens the circuit
+  sketch body_plan on xy(-8 mm) { outline = rect(27.8 mm, 10.3 mm, corner: 0.8 mm) }
+  body = extrude(body_plan, 16 mm)
+  sketch pins on xz(-5.15 mm) { holes = circle(d: 3.1 mm, center: [-11.1 mm, -5 mm]) + circle(d: 3.1 mm, center: [11.1 mm, -5 mm]) }
+  pin_holes = cut(pins)
+  sketch button on body.end { dot = circle(d: 3 mm, center: [2 mm, 0]) }
+  plunger = extrude(button, 1.6 mm)
+  sketch lever_plan on xz(-2.5 mm) { outline = stroke([[-11 mm, 7.5 mm], [-11 mm, 8.6 mm], [13.5 mm, 12.2 mm]], width: 0.5 mm) }
+  lever = extrude(lever_plan, 5 mm)
+  color lever "#c9ced3"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

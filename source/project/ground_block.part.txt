@@ -1,0 +1,14 @@
+partdown 3
+part "Ground joining block" {
+  material "PA66"
+  mass 18 g
+  color "#d8dadb"
+  bought
+  designation "Two 5-way lever connectors for up to 4 mm² wire, stacked, 30 x 18 x 17 mm together"
+  sketch plan on xy(-8.5 mm) { outline = rect(17.4 mm, 30 mm, corner: 1.2 mm) }
+  body = extrude(plan, 17 mm)
+  sketch seam_plan on yz(8.7 mm) { seam = rect(30 mm, 0.6 mm) }
+  seam = cut(seam_plan, depth: 0.6 mm)
+  color seam "#ff8c1a"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,9 @@
+partdown 3
+part "5 V wires, spare length" {
+  material "Silicone wire" (density: 0.0032 g/mm3)
+  color "#ff8c1a"
+  bought
+  designation ""
+  esp_plus_run = tube(along: spline([[40.17 mm, 81.42 mm, 148.54 mm], [39.59 mm, 80.99 mm, 149.52 mm], [37.46 mm, 80.14 mm, 151.51 mm], [33.20 mm, 79.60 mm, 152.82 mm], [28.73 mm, 79.75 mm, 152.37 mm], [24.56 mm, 80.24 mm, 150.83 mm], [20.62 mm, 80.93 mm, 148.88 mm], [16.69 mm, 81.77 mm, 146.99 mm], [12.54 mm, 82.60 mm, 145.62 mm], [8.13 mm, 83.20 mm, 145.24 mm], [3.78 mm, 83.53 mm, 146.40 mm], [0.37 mm, 83.53 mm, 149.46 mm], [-1.07 mm, 83.25 mm, 153.87 mm], [-0.15 mm, 82.88 mm, 158.42 mm], [2.67 mm, 82.62 mm, 162.09 mm], [6.50 mm, 82.59 mm, 164.64 mm], [10.79 mm, 82.86 mm, 166.18 mm], [15.23 mm, 83.47 mm, 166.95 mm], [19.68 mm, 84.20 mm, 167.06 mm], [24.10 mm, 84.86 mm, 166.54 mm], [28.44 mm, 85.28 mm, 165.49 mm], [32.69 mm, 85.18 mm, 164.05 mm], [36.76 mm, 84.05 mm, 162.58 mm], [39.23 mm, 82.48 mm, 161.72 mm], [40.09 mm, 81.69 mm, 161.42 mm]]), d: 1.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

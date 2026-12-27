@@ -1,0 +1,45 @@
+partdown 3
+part "Inner side plate" {
+  material "6061-T6"
+  color "#c9ced3"
+  made by cnc_router
+  or made by laser
+  or made by waterjet
+  param thick: length = 3 mm in 2..5 mm "Plate thickness"
+  param motor_y: length = 109 mm "Drive axle from the middle"
+  param pivot_y: length = 54.09 mm "Between the arm pivots"
+
+  // One flat plate carries the wheels below, and is the side of the sealed box above
+  sketch outline_plan on yz(68 mm) { outline = polygon([[-125 mm, 24 mm], [125 mm, 24 mm], [145 mm, 104 mm], [121.338 mm, 184 mm], [-121.338 mm, 184 mm], [-145 mm, 104 mm]], corner: [16 mm, 16 mm, 10 mm, 3 mm, 3 mm, 10 mm]) }
+  plate = extrude(outline_plan, thick)
+
+  // Five sprung arms turn on three 8 mm bolts, high enough to stay out of the mud
+  pivot_holes = hole(plate.right, at: row(from: [-pivot_y, 82 mm], to: [pivot_y, 82 mm], count: 3), d: 8.2 mm)
+  // The idler's bolt slides here to tighten the track
+  sketch slot_plan on plate.right { slot = slot(from: [-110.5 mm, 118 mm], to: [-103 mm, 118 mm], width: 8.4 mm) }
+  idler_slot = cut(slot_plan)
+  // The motor's boss and its six M3 screws
+  motor_boss = hole(plate.right, at: [motor_y, 118 mm], d: 13 mm)
+  motor_screws = hole(plate.right, at: [[119.030566 mm, 118.837286 mm], [115.170299 mm, 133.848893 mm], [100.239733 mm, 138.011607 mm], [89.169434 mm, 127.162714 mm], [93.029701 mm, 112.151107 mm], [107.960267 mm, 107.988393 mm]], d: 3.2 mm)
+  // Four rods tie this plate to the outer guard, and stop the arms
+  spacer_holes = hole(plate.right, at: [[-81.134487 mm, 84.88 mm], [-27.044829 mm, 84.88 mm], [27.044829 mm, 84.88 mm], [81.134487 mm, 84.88 mm]], d: 5.3 mm)
+  // Screws into the frame bars of the box
+  bar_holes = hole(plate.right, at: [[-50 mm, 108 mm], [0, 108 mm], [50 mm, 108 mm], [-67 mm, 179 mm], [-31 mm, 179 mm], [31 mm, 179 mm], [67 mm, 179 mm], [-128.805029 mm, 109.742824 mm], [-109.698825 mm, 174.877609 mm], [109.698825 mm, 174.877609 mm], [128.805029 mm, 109.742824 mm]], d: 4.3 mm)
+  // Mud can fall out between the wheels
+  sketch mud_plan on plate.right { slots = repeat(slot(from: [-10 mm, 72 mm], to: [10 mm, 72 mm], width: 11 mm), at: [[-27 mm, -13 mm], [27 mm, -13 mm]]) }
+  mud_slots = cut(mud_plan)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot_seats = axis(pivot_holes, at: plate.right)
+  frame arm_a = place(origin: [99 mm, -54.089658 mm, 82 mm], z: [-1, 0, 0], x: [0, -0.775748, -0.631043])
+  frame arm_b = place(origin: [99 mm, 0, 82 mm], z: [-1, 0, 0], x: [0, -0.775748, -0.631043])
+  frame arm_c = place(origin: [99 mm, 54.089658 mm, 82 mm], z: [-1, 0, 0], x: [0, -0.775748, -0.631043])
+  frame arm_d = place(origin: [99 mm, 0, 82 mm], z: [1, 0, 0], x: [0, 0.775748, -0.631043])
+  frame arm_e = place(origin: [99 mm, 54.089658 mm, 82 mm], z: [1, 0, 0], x: [0, 0.775748, -0.631043])
+  frame idler_seat = place(origin: [71 mm, -109 mm, 118 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame drive_seat = place(origin: [71 mm, 109 mm, 118 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame motor_heads = axis(motor_screws, at: plate.right)
+  frame bar_heads = axis(bar_holes, at: plate.right)
+  frame spacer_seats = axis(spacer_holes, at: plate.right)
+  frame spacer_heads = axis(spacer_holes, at: plate.left)
+}

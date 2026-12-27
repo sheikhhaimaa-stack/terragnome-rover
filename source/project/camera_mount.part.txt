@@ -1,0 +1,24 @@
+partdown 3
+part "Camera slide" {
+  material "6061-T6"
+  color "#5f8f3e"
+  made by machine then coat
+  or made by print, material "PETG"
+  param reach: length = 30 mm in 26..40 mm "Pivot from the mast"
+  // Loosen its two screws to change the camera's height
+  sketch block_plan on yz(0) { outline = rect(20 mm, 42 mm, center: [0, 13 mm], corner: 3 mm) }
+  block = extrude(block_plan, 8 mm, down: true)
+  // The tongue fits between the two fingers of an action camera
+  sketch tongue_plan on xz {
+    round_end = circle(d: 14 mm, center: [-reach, 0])
+    arm = rect(reach - 6 mm, 14 mm, center: [-(reach + 6 mm) / 2, 0])
+    outline = round_end + arm
+  }
+  tongue = extrude(tongue_plan, 3 mm, both: true)
+  sketch pivot_plan on xz { bore = circle(d: 5.2 mm, center: [-reach, 0]) }
+  pivot_hole = cut(pivot_plan)
+  slide_holes = hole(block.left, at: [[0, 14 mm], [0, 27 mm]], d: 5.3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot = place(origin: [-reach, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame heads = axis(slide_holes, at: block.left)
+}

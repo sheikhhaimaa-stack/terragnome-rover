@@ -1,0 +1,11 @@
+partdown 3
+part "Flap strip" {
+  material "6061-T6"
+  color "#c9ced3"
+  made by saw then drill then thread
+  // Lies on top of the deck and holds the screws, so no metal bar faces the track
+  sketch plan on xy { outline = rect(50 mm, 10 mm) }
+  strip = extrude(plan, 3 mm, down: true)
+  taps = hole(strip.top, at: [[-14 mm, 0], [14 mm, 0]], thread: "M4")
+  frame under = place(origin: [0, 0, -3 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,51 @@
+{
+ "title": "Sprocket at stall",
+ "format": "4.156",
+ "target": 2,
+ "body": "right_pod.sprocket",
+ "inputs": [],
+ "partMaterial": "Acetal",
+ "madeFor": {
+  "loads": "source=d1tkolrd2166136261;axis=z;parts=01ouv,1,0 096r8,1,0 0et0z,1,0 0hwq8,2,0 0jvdu,1,0 0rgp6,1,0 0s50c,1,0 1azv9,1,0 1h01t,1,0 1kxfq,1,0 1q165,1,0 22m6a,4,0 2exv5,2,1 2qf2c,2,0 30fb6,2,0 3q58k,4,0 3ym77,20,0 437zb,16,0 45a0b,1,0 48hpm,10,0 4h85k,1,0 4s46a,2,0 4wvfk,4,0 55nb1,1,0 56l8h,1,0 5frr3,1,0 5mmoe,2,0 6q8um,1,0 93ckt,1,0 9gkx1,2,1 9iam7,1,0 a6ugc,1,0 aczpt,2,0 an870,1,0 bpygn,1,0 c14tq,1,0 c8zh9,1,0 ccvjq,2,0 ceg0r,1,0 cjm1i,2,0 cxcku,1,0 cztr0,1,0 d1cb9,1,0 d1zm9,131,1 d9lof,1,0 dfjue,1,0 dm4tu,1,0 drnb2,1,0 ej1af,1,0 ew7kc,1,0 f13y8,2,0 f2nzu,1,0 f5ha5,1,0 f6bux,2,0 feflm,1,0 fefs7,2,0 gxg7b,1,0 gy33p,1,0 gzcab,13,1 h5tq7,1,0 i5k1j,1,0 i9oqs,4,1 iv1eb,1,0 ixaas,1,0 j0lou,2,0 je9e2,1,0 jfryp,4,0 jlyo7,20,2 kd014,1,0 kfste,2,0 khv7j,1,0 kj6zj,1,0 l89qs,1,0 lz916,1,0 mc2u2,2,0 modrc,48,0 ndnri,1,0 o7bh8,1,0 ofjm7,2,1 ou5ma,1,0 p46d9,1,0 p6tln,24,0 pajb7,1,0 ppkmc,2,0 pqqrd,1,0 pxl7s,1,0 q76k2,10,0 q9k7m,2,0 qcbbe,10,0 qp1l8,2,0 qzcps,1,0 r7baz,1,0 reb6f,1,0 rflph,1,0 rfz6d,1,0 rm3re,2,0 rqdgg,1,0 rvaqr,4,2 rvfg0,1,0 s9lyz,6,0 stak5,2,0 t0s33,2,0 t26k1,1,0 t56ub,6,0 t8zu4,10,0 tgruq,1,0 tp2r7,1,0 u1jgd,2,0 u85rr,1,0 uojy0,42,0 v1vki,8,0 vkbot,2,0 vwmwf,1,0 w1wcs,2,0 w3ryk,1,0 wrkrs,1,0 xwd51,1,0 yg1iw,1,0 z0wng,1,0 zmzwp,2,0 zxduk,1,0;2exv5:contact=-30,30,-27,23.9 -30,30,-18.6,30 0,46,0,13.5;9gkx1:contact=-30,30,-10,10 -30,30,-10,10 0,46,1,46;d1zm9:contact=-30,30,-19.5,17.7 -30,30,-3.8,3.8 0,46,19.2,26.8;gzcab:contact=-30,30,-20.5,-15.5 -30,30,-4,4 0,46,19.5,26.5;i9oqs:contact=-30,30,29.2,30 -30,30,19.6,30 0,46,0,46;jlyo7:contact=-30,30,-30,-30,-29.8,-29.8 -30,30,-30,-30,12.3,12.3 0,46,0,46,0,46;ofjm7:contact=-30,30,-30,30 -30,30,-30,30 0,46,0,46;rvaqr:contact=-30,30,-2,3,2,9 -30,30,-2,3,2,9 0,46,4.5,4.5,8.5,8.5;ofjm7:material=Natural rubber;ofjm7:layout=102000,99,-111.6,26.7,-76,60,60,46;9gkx1:layout=2120,150.3,-92.7,57.4,-76,60,60,46;d1zm9:layout=20700,129,-83.6,84.9,-70.1,60,60,46;#=duckf1",
+  "touches": "0=1;0:ofjm7=1;1=1;1:ofjm7=1;2=1;2:ofjm7=1;3=1;3:ofjm7=1;3:9gkx1=0.57;3:d1zm9=1",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=2981970644;yield=60",
+  "answer": "source=d1tkolrd2166136261;axis=z;solid=3522216762;strength=3352157096;up=[0.526,0.85,0];asked=3429117828;seconds=7"
+ },
+ "partBox": [
+  [-30,-30,0],
+  [30,30,46]
+ ],
+ "partUp": [0.526,0.85,0],
+ "down": [0,0,0],
+ "clamps": [
+  {
+   "name": "Track tooth 1",
+   "faces": [
+    "tooth_pockets flat [0.71,0.71,0] from [10.11,10.11,13] to [18.88,18.88,33] 0t7z-s09d-139-fv0f-atxh-@88b4"
+   ]
+  },
+  {
+   "name": "Track tooth 2",
+   "faces": [
+    "tooth_pockets flat [0,1,0] from [-6.2,20.5,13] to [6.2,20.5,33] 0t7z-ahhc-99-7h1a-@p387"
+   ]
+  },
+  {
+   "name": "Track tooth 3",
+   "faces": [
+    "tooth_pockets flat [-0.71,0.71,0] from [-18.88,10.11,13] to [-10.11,18.88,33] 0t7z-b6gb-139-2w2k-m2x0-@cuei"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Motor stall",
+   "faces": [
+    "cross_hole hole [-1,0,0] from [5.62,-2.1,20.9] to [15.5,2.1,25.1] 0t7z-s0yb-308-g26n-@0osi",
+    "cross_hole hole [-1,0,0] from [-15.5,-2.1,20.9] to [-5.62,2.1,25.1] 0t7z-m3x4-307-g26n-@0osi"
+   ],
+   "torque": [0,0,"3730 N·mm"],
+   "supports": false
+  }
+ ]
+}

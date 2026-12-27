@@ -1,0 +1,11 @@
+partdown 3
+part "Power switch" {
+  material "304 stainless"
+  mass 45 g
+  color "#b4b9be"
+  bought
+  designation "22 mm latching metal push switch, IP67, at most 38 mm deep, switching the main relay"
+  sketch profile on xz { half = polygon([[0, -35 mm], [9 mm, -35 mm], [10.8 mm, -20 mm], [10.8 mm, 0], [13 mm, 0], [13 mm, 2.5 mm], [12 mm, 3.5 mm], [8.5 mm, 3.5 mm], [8.5 mm, 2.5 mm], [8 mm, 2.5 mm], [8 mm, 5 mm], [0, 5 mm]]) }
+  body = revolve(profile, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

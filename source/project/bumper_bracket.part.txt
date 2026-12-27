@@ -1,0 +1,42 @@
+partdown 3
+part "Bumper bracket" {
+  material "5052-H32" (density: 0.00268 g/mm3, modulus: 70300 MPa, yield: 160 MPa)
+  color "#c9ced3"
+  made by cnc_router then bend
+  or made by laser then bend
+  // One plate with two ears bent forward. It lies on the nose under the nose's three lower screws, so no plate of the box needs a new hole to hold it.
+  // Sizes are along the sloped nose: y is up the slope and z is straight out of it.
+  sketch plan on xy {
+    upper = rect(120 mm, 18 mm, center: [0, 11 mm])
+    tongue = rect(46 mm, 28 mm, center: [0, -11 mm], corner: [0, 0, 4 mm, 4 mm])
+    outline = upper + tongue
+  }
+  plate = extrude(plan, 4 mm)
+  // why: the ears stay low at the front, out of the nose camera's view
+  let ear = [[20 mm, 0], [20 mm, 3 mm], [13 mm, 12.5 mm], [6 mm, 19.5 mm], [-13.7 mm, 19.5 mm], [-13.7 mm, 6 mm], [-4 mm, 5 mm], [2 mm, 0]]
+  sketch right_plan on yz(56 mm) { right_outline = polygon(ear) }
+  right_ear = extrude(right_plan, 4 mm)
+  sketch left_plan on yz(-60 mm) { left_outline = polygon(ear) }
+  left_ear = extrude(left_plan, 4 mm)
+  inner_bends = fillet(edges(plate.top, right_ear + left_ear, concave), 4 mm)
+  screw_holes = hole(plate.top, at: [[-48 mm, 12.5 mm], [0, 12.5 mm], [48 mm, 12.5 mm]], d: 4.3 mm)
+  spring_taps = hole(plate.top, at: [[-6 mm, -19 mm], [6 mm, -19 mm]], thread: "M4")
+  holder_taps = hole(plate.top, at: [[-17 mm, -10.5 mm], [17 mm, -10.5 mm]], thread: "M4")
+  sketch ear_holes on yz {
+    pivot = circle(d: 5.3 mm, center: [4.5 mm, 12 mm])
+    // why: the pins hit the ends of these slots before a switch can be crushed
+    travel = slot(from: [-8.7 mm, 14 mm], to: [-8.79 mm, 10.75 mm], width: 4.6 mm)
+    outline = pivot + travel
+  }
+  ear_cuts = cut(ear_holes)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame swing = place(origin: [0, 4.5 mm, 12 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame heads = axis(screw_holes, at: plate.top)
+  frame spring_heads = axis(spring_taps, at: plate.bottom)
+  frame spring_a = place(origin: [-6 mm, -19 mm, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame spring_b = place(origin: [6 mm, -19 mm, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_right = place(origin: [56 mm, 4.5 mm, 12 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame nut_left = place(origin: [-56 mm, 4.5 mm, 12 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame bolt_right = place(origin: [64.5 mm, 4.5 mm, 12 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame bolt_left = place(origin: [-64.5 mm, 4.5 mm, 12 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,31 @@
+partdown 3
+part "Sloped end plate" {
+  material "6061-T6"
+  color "#ece9df"
+  made by cnc_router then coat
+  or made by laser then coat
+  param thick: length = 3 mm in 2..5 mm "Plate thickness"
+  // why: 48 mm leaves room beside it for a full-size stop button at the back and the relay at the front
+  param port_x: length = 48 mm in 40..48 mm "Window or switch hole, from the middle"
+  param port_d: length = 22 mm in 16..26 mm "Camera window or switch hole"
+  // The slope lifts leaves up and over the rover. The same plate closes the front and the back.
+  sketch plan on xy { outline = rect(135.8 mm, 82.88 mm, center: [0, 42.94 mm]) }
+  plate = extrude(plan, thick, down: true)
+  screw_holes = hole(plate.top, at: [[-48 mm, 12.5 mm], [0, 12.5 mm], [48 mm, 12.5 mm]], d: 4.3 mm)
+  handle_holes = hole(plate.top, at: [[-48 mm, 80.379211 mm], [0, 80.379211 mm], [48 mm, 80.379211 mm]], d: 4.3 mm)
+  port = hole(plate.top, at: [port_x, 44 mm], d: port_d)
+  // At the front, two thin wires from the bumper pass through and are sealed in. At the back, the fan's wires do the same
+  wire_hole = hole(plate.top, at: [-20 mm, 27 mm], d: 4.3 mm)
+  // Box air comes in through this opening at the front and leaves at the back. A vent hood covers it
+  param vent_d: length = 37 mm in 30..38 mm "Vent opening"
+  vent = hole(plate.top, at: [-36 mm, 50 mm], d: vent_d)
+  vent_taps = hole(plate.top, at: [[-62.9 mm, 50 mm], [-9.1 mm, 50 mm]], thread: "M3")
+  frame vent_seat = place(origin: [-36 mm, 50 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame heads = axis(screw_holes, at: plate.top)
+  frame low_bar = place(origin: [0, 12.5 mm, -8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame top_bar = place(origin: [0, 80.379211 mm, -8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame handle_seat = place(origin: [0, 9.379211 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame port_out = place(origin: [port_x, 44 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame port_in = place(origin: [port_x, 44 mm, -3 mm], z: [0, 0, 1], x: [1, 0, 0])
+}
