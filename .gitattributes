@@ -1,0 +1,8 @@
+*.step binary
+*.stl binary
+*.3mf binary
+*.pdf binary
+*.xlsx binary
+*.mp4 binary
+source/project/** -text
+source/SHA256SUMS.txt -text
